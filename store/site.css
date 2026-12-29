@@ -1,0 +1,167 @@
+@font-face {
+  font-family: Newsreader;
+  src: url('newsreader.woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: DM;
+  src: url('dm-sans.woff2');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 6vw, 84px);
+  background: #faf7ef;
+  color: #122c49;
+  font:
+    435 17px/1.61 DM,
+    system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+a:focus-visible {
+  outline: 3px solid #ae322a;
+  outline-offset: 4px;
+}
+header,
+nav,
+.brand {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 44px);
+}
+header {
+  padding: 24px 0;
+  border-bottom: 1px solid #d4d0c8;
+  justify-content: space-between;
+}
+nav {
+  flex-wrap: wrap;
+  line-height: 1.2;
+  row-gap: 0;
+  font-size: 15px;
+}
+nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+nav a:hover,
+nav a[aria-current='page'] {
+  text-decoration: underline;
+  color: #a02f28;
+}
+.brand,
+h1,
+h2 {
+  font-family: Newsreader, Georgia, serif;
+  letter-spacing: -0.04em;
+  line-height: 1.06;
+  font-weight: 455;
+  margin: 0;
+}
+.brand {
+  font-size: 40px;
+  gap: 9px;
+  text-decoration: none;
+  padding-top: 6px;
+}
+.brand img {
+  margin-top: -7px;
+  transform: rotate(-5deg);
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
+  gap: clamp(38px, 8vw, 110px);
+  align-items: start;
+  margin: clamp(40px, 6vw, 80px) 0;
+}
+h1 {
+  font-size: clamp(42px, 6vw, 72px);
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(27px, 3vw, 34px);
+  margin: 1.35em 0 0.4em;
+  text-wrap: balance;
+}
+p {
+  margin: 0 0 1em;
+}
+.edition,
+aside,
+footer {
+  font-size: 15px;
+  color: #465972;
+}
+.edition {
+  margin-bottom: 1.5em;
+}
+.lead {
+  font-size: 1.15em;
+  margin: 1em 0 2.2em;
+}
+.print {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+aside {
+  position: sticky;
+  top: 20px;
+}
+aside h2 {
+  margin-top: 1em;
+  color: #122c49;
+}
+aside a {
+  color: #a02f28;
+}
+footer {
+  padding: 24px 0 52px;
+  border-top: 1px solid #d4d0c8;
+}
+@media (max-width: 800px) {
+  header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px 0 12px;
+  }
+  main {
+    display: block;
+  }
+  aside {
+    margin-top: 2em;
+    border-top: 1px solid #d4d0c8;
+    position: static;
+  }
+  .print {
+    float: right;
+    width: min(32%, 170px);
+    margin: 30px 0 20px 16px;
+  }
+  nav {
+    gap: 0 19px;
+  }
+}
+@media (max-height: 740px) {
+  aside {
+    position: static;
+  }
+}

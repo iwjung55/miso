@@ -1,0 +1,780 @@
+/* Science and Patterns are two spreads of the same journal. */
+.shell main:has(> :is(.atlas, .archive)) {
+  max-width: 70rem;
+}
+
+.shell :is(.atlas, .archive) {
+  --pen-caffeine: var(--accent);
+  --night: #dae2e9;
+  --scenario: var(--sun);
+  --rule: color-mix(in srgb, var(--ink) 17%, transparent);
+  --wash: color-mix(in srgb, var(--pen-caffeine) 7%, transparent);
+  --gutter: clamp(1.5rem, 3.4vw, 3rem);
+  margin-block: clamp(1rem, 3vw, 2.75rem) 2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.shell main :is(.atlas, .archive) h1 {
+  font: 390 clamp(2.8rem, 6vw, 4.5rem)/1 var(--serif);
+  letter-spacing: -0.055em;
+  margin: 0;
+}
+
+.shell .atlas > h1,
+.shell .archive > .periods {
+  border-bottom: 1px solid var(--ink);
+}
+
+.shell .atlas > h1 {
+  padding-bottom: 1rem;
+  grid-column: 1 / -1;
+}
+
+.shell
+  main
+  :is(.atlas, .archive)
+  :is(.curve, .study, .rest-week, .sleep-comparison, .rest-patterns, .recap, .history) {
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  min-width: 0;
+  box-shadow: none;
+}
+
+.shell main :is(.atlas, .archive) h2,
+.shell main .atlas .curve h2 {
+  font: 450 clamp(1.65rem, 2.65vw, 2.05rem)/1.12 var(--serif);
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+
+.shell .atlas,
+.archive .sleep-report:not([hidden]) {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.45rem;
+}
+
+.shell .atlas .curve {
+  display: block;
+}
+
+.shell main .atlas > .study,
+.shell main .archive .rest-patterns,
+.shell main .archive .sleep-comparison {
+  border-top: 1px solid var(--rule);
+  padding-top: 1.6rem;
+}
+
+.shell :is(.atlas, .archive) .curve-head {
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.shell .atlas .curve .segments,
+.shell :is(.atlas, .archive) .study .toggle {
+  gap: 0;
+  padding: 0;
+  margin: 0;
+  border-radius: 0.45rem;
+  background: var(--wash);
+  box-shadow: none;
+  overflow: visible;
+}
+
+.shell .atlas .curve .segments button,
+.shell :is(.atlas, .archive) .study .toggle button {
+  flex: 1 1 auto;
+  border-radius: 0.42rem;
+  font-size: 0.875rem;
+  font-weight: 510;
+  line-height: 1.25;
+  color: var(--muted);
+  min-height: 44px;
+  padding: 0 clamp(0.7rem, 1.4vw, 1rem);
+  background: transparent;
+  white-space: nowrap;
+}
+
+.shell .atlas .curve .segments button[aria-pressed='true'],
+.shell :is(.atlas, .archive) .study .toggle button[aria-pressed='true'] {
+  background: var(--pen-caffeine);
+  color: var(--paper);
+  box-shadow: none;
+}
+
+.shell :is(.atlas, .archive) .study p,
+.shell .atlas :is(.log-count, .plot-note) {
+  color: var(--muted);
+  font-size: 0.89rem;
+  line-height: 1.5;
+  margin: 0.28rem 0 0;
+}
+
+.shell .atlas .try-dose {
+  margin: 1rem 0;
+  padding-block: 0.38rem;
+  border-block: 1px solid var(--rule);
+  font-size: 1rem;
+}
+
+.shell .atlas .try-dose .cup-icon {
+  width: 2.7rem;
+  height: 2.7rem;
+  flex-shrink: 0;
+}
+
+.atlas .choose-example,
+.atlas .try-dose .text-btn,
+.atlas .peak-jump,
+.atlas .plot-tools .text-btn {
+  color: var(--pen-caffeine);
+  min-height: 44px;
+  font-weight: 540;
+}
+
+.shell .atlas .cups {
+  --brew: #9ebbd4;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0.4rem 0;
+}
+
+.atlas .cups > div + div {
+  border-color: var(--rule);
+}
+
+.atlas .cups .measure {
+  width: clamp(4.5rem, 9vw, 6.5rem);
+  margin: 1.15rem auto;
+}
+
+.atlas .cups span,
+.atlas .cups span:last-child,
+.atlas .readings :is(span, a) {
+  font: 480 clamp(0.76rem, 1.4vw, 0.9rem)/1.35 var(--sans, var(--display));
+  color: var(--muted);
+}
+
+.shell .atlas .readings {
+  margin: 1.75rem 0 0.5rem;
+  gap: clamp(1rem, 9vw, 6rem);
+}
+
+.shell .atlas .cups strong,
+.shell .atlas .readings strong,
+.shell .atlas .swap strong,
+.shell .archive .trend-mean strong {
+  font: 390 clamp(2.1rem, 4vw, 3.3rem)/1 var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.05em;
+  margin-top: 0.42rem;
+}
+
+.shell .atlas .readings strong {
+  font-size: clamp(2.85rem, 5.2vw, 4.2rem);
+}
+
+.shell .atlas .readings .replayed {
+  color: var(--scenario);
+  font: inherit;
+  font-size: 0.74em;
+}
+
+.shell .atlas :is(.swap, .cups, .readings) strong small,
+.shell .archive .trend-mean small {
+  font: 480 0.46em/1 var(--sans, var(--display));
+  letter-spacing: -0.015em;
+  color: inherit;
+}
+
+.atlas .paper {
+  height: clamp(13rem, 26vh, 18rem);
+  margin: 1rem 0 0;
+}
+
+.atlas .trace.projected {
+  stroke-dasharray: 5 5;
+}
+
+.atlas .chart .now-label,
+.atlas .chart .now-location,
+.atlas .chart .now-pulse {
+  fill: var(--sun);
+}
+
+.atlas .chart .now-location {
+  r: 6px;
+}
+
+.atlas .legend {
+  font-size: 0.81rem;
+  gap: 0.25rem 1rem;
+  padding: 0;
+  color: var(--muted);
+}
+
+.atlas .legend > span {
+  gap: 0.35rem;
+}
+
+.atlas .legend .dashed {
+  border: none;
+  height: 2px;
+  width: 17px;
+  background: repeating-linear-gradient(90deg, var(--pen-caffeine) 0 4px, transparent 4px 7px);
+}
+
+.atlas .legend .peak-jump {
+  font-size: inherit;
+}
+
+.atlas .scrub {
+  margin: 0.15rem 0;
+}
+
+.atlas :is(.scrub, .move-cup, .lab) input[type='range'] {
+  min-height: 44px;
+  margin: 0;
+  accent-color: var(--pen-caffeine);
+}
+
+.atlas .timing .try-dose {
+  flex-wrap: wrap;
+  gap: 0 0.55rem;
+}
+
+.atlas .timing .choose-example {
+  flex: 0 1 auto;
+  max-width: calc(100% - 10rem);
+}
+
+.atlas .timing .scrub {
+  flex: 1 1 8rem;
+  margin: 0;
+}
+
+.atlas .timing-result,
+.shell .atlas .study .swap-result {
+  text-align: center;
+  font: 420 1.2rem/1.34 var(--serif);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin: 0.25rem auto 1rem;
+  color: var(--ink);
+}
+
+.shell .atlas .plot-tools {
+  border-top: 1px solid var(--rule);
+  gap: 0.1rem 0.45rem;
+  margin-top: 0.65rem;
+}
+
+.shell .atlas .lab {
+  background: var(--wash);
+  border-radius: 0.4rem;
+  padding: 1.2rem;
+}
+
+.atlas .study .swap {
+  gap: 0;
+  margin: 1.05rem 0 1.4rem;
+}
+
+.atlas .swap > div {
+  padding-inline: 0.7rem;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+}
+
+.atlas .swap > div + div {
+  border-left: 1px solid var(--rule);
+}
+
+.atlas .swap .cup-icon {
+  mix-blend-mode: multiply;
+  width: clamp(4.8rem, 9vw, 6.4rem);
+  height: clamp(4.8rem, 9vw, 6.4rem);
+  margin-bottom: 0.45rem;
+}
+
+.atlas .swap select {
+  text-align: center;
+  text-align-last: center;
+  background-color: transparent;
+  background-position:
+    calc(100% - 9px) center,
+    calc(100% - 4px) center;
+  color: var(--ink);
+  border: none;
+  border-radius: 0;
+  font-weight: 560;
+  padding-right: 18px;
+}
+
+.atlas .swap button {
+  font-size: 0.84rem;
+  color: var(--pen-caffeine);
+  min-height: 44px;
+}
+
+.atlas .dose-track {
+  width: 90%;
+  height: 5px;
+  position: relative;
+  margin: 0.25rem auto 0.48rem;
+  background: var(--wash);
+}
+
+.atlas .dose-track > * {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--pen-caffeine);
+}
+
+.atlas .dose-track > span {
+  opacity: 0.25;
+}
+
+.shell .atlas .swap strong {
+  font-size: 2.35rem;
+}
+
+.atlas .move-cup {
+  display: grid;
+  gap: 0.2rem;
+  margin-top: 1.3rem;
+}
+
+.atlas .move-cup span {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 470;
+}
+
+.atlas .move-cup b {
+  color: var(--ink);
+  font-weight: 560;
+}
+
+.shell :is(.archive, .atlas) .study summary,
+.shell .atlas .lab summary {
+  justify-content: space-between;
+  font-size: 0.94rem;
+  font-weight: 530;
+  min-height: 48px;
+  border-top: 1px solid var(--rule);
+  margin: 0;
+}
+
+.shell :is(.archive, .atlas) .study summary::after,
+.shell .atlas .lab summary::after {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+  margin: -0.25rem 0.25rem 0 0;
+  flex: none;
+}
+
+.shell :is(.archive, .atlas) .study details[open] summary::after,
+.shell .atlas .lab details[open] summary::after {
+  transform: rotate(225deg);
+  margin-block: 0.25rem 0;
+}
+
+.shell :is(.archive, .atlas) .study details[open] {
+  padding-bottom: 1rem;
+}
+
+/* Patterns */
+.shell .archive .page-head {
+  gap: 0.35rem 1rem;
+  margin: 0;
+}
+
+.archive .page-head .inline {
+  color: var(--muted);
+  font-size: 0.9rem;
+  gap: 0.4rem;
+}
+
+.archive .page-head .icon-button {
+  width: 44px;
+  height: 44px;
+  color: var(--ink);
+}
+
+.archive .page-head .icon-button svg {
+  width: 19px;
+}
+
+.shell .archive .periods {
+  padding: 0;
+  margin: 0.6rem 0 1.65rem;
+  background: transparent;
+  border-radius: 0;
+  gap: clamp(0.25rem, 3vw, 2rem);
+  width: 100%;
+}
+
+.shell .archive .periods button {
+  min-height: 44px;
+  padding: 0 0.2rem;
+  flex: 0 1 auto;
+  font-weight: 490;
+  color: var(--muted);
+  font-size: 0.95rem;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+}
+
+.shell .archive .periods button[aria-pressed='true'] {
+  font-weight: 620;
+  color: var(--ink);
+  box-shadow: inset 0 -3px var(--sun);
+}
+
+.shell .archive .rest-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.1rem;
+}
+
+.archive .rest-grid .rest-note,
+.archive .rest-context {
+  font-size: 0.91rem;
+  line-height: 1.5;
+}
+
+.archive .rest-editor > div:first-child {
+  width: 100%;
+}
+
+.archive .rest-date select {
+  color: var(--pen-caffeine);
+  width: 100%;
+}
+
+.shell .archive .rest-answers {
+  gap: 0.4rem;
+}
+
+.shell .archive .rest-answers .btn {
+  min-height: 44px;
+  border: 1px solid var(--rule);
+  border-radius: 0.42rem;
+  background: transparent;
+  color: var(--ink);
+}
+
+.shell .archive .rest-answers .btn[aria-pressed='true'] {
+  background: var(--pen-caffeine);
+  color: var(--paper);
+  text-decoration: none;
+}
+
+.archive .rest-breakdown table {
+  table-layout: fixed;
+  margin-top: 0;
+}
+
+.archive .rest-patterns :is(th, td) {
+  width: auto;
+  line-height: 1.3;
+  padding-inline: 0.25rem;
+  white-space: normal;
+}
+
+.archive .rest-patterns :is(th, td):first-child {
+  padding-inline-start: 0;
+}
+
+.archive .rest-patterns :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.archive .rest-finding {
+  font-family: var(--serif);
+  letter-spacing: -0.02em;
+}
+
+.archive .rest-patterns tbody th {
+  font: 470 1.1rem/1.4 var(--serif);
+}
+
+.shell main .archive .recap {
+  gap: 1.35rem;
+  margin-bottom: 1.5rem;
+}
+
+.shell .archive .recap strong {
+  font: 400 clamp(2.1rem, 3vw, 3rem)/1.1 var(--serif);
+  letter-spacing: -0.04em;
+  color: var(--pen-caffeine);
+  margin-block: 1rem 0.4rem;
+}
+
+.archive .trend-mean {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.85rem;
+  margin-top: 1rem;
+}
+
+.archive .trends .bars {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  margin-block: 1.4rem 1rem;
+  border-top: 1px dashed var(--rule);
+}
+
+.archive .bars > * {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0 0 0.4rem;
+  justify-items: center;
+  font-size: clamp(0.72rem, 2vw, 0.91rem);
+  color: var(--muted);
+}
+
+.archive .bars > * > span {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  height: clamp(7rem, 20vw, 12rem);
+  border-bottom: 1px solid var(--rule);
+  background: linear-gradient(transparent 49.5%, var(--rule) 50%, transparent 50.5%);
+}
+
+.archive .bars button i {
+  background: var(--pen-caffeine);
+  border-radius: 2px 2px 0 0;
+  width: min(68%, 2.15rem);
+}
+
+.archive .bars button[aria-pressed='true'] {
+  color: var(--sun);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.archive .bars button[aria-pressed='true'] i {
+  background: var(--sun);
+  outline: none;
+}
+
+.shell .archive .trends p[aria-live] {
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+}
+
+.archive .history .strip i {
+  background: #96aec7;
+}
+
+.archive .history .past {
+  border-radius: 0.5rem;
+  background: var(--wash);
+}
+
+@media (min-width: 960px) {
+  .shell .atlas > h1 {
+    padding-bottom: 0.65rem;
+  }
+
+  .shell .atlas,
+  .archive .sleep-report:not([hidden]) {
+    grid-template-columns: minmax(0, 1.55fr) minmax(21rem, 1fr);
+    gap: 1.65rem var(--gutter);
+  }
+
+  .archive .sleep-report:not([hidden]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .shell main .atlas > .study,
+  .shell main .archive .rest-patterns {
+    grid-area: 2 / 2;
+    border-top: 0;
+    padding: 0 0 0 var(--gutter);
+    border-left: 1px solid var(--rule);
+  }
+
+  .shell main .archive .rest-patterns {
+    grid-row: 1 / span 2;
+  }
+
+  .shell .archive .recap {
+    grid-template-columns: 1fr 1fr 1.2fr;
+  }
+
+  .shell .archive .recap > div + div {
+    padding: 0 0 0 1.5rem;
+    border: none;
+    border-left: 1px solid var(--rule);
+  }
+}
+
+@media (max-width: 959px) {
+  .shell main:has(> :is(.atlas, .archive)) {
+    max-width: 41rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .shell .archive .periods {
+    justify-content: space-between;
+    gap: 0.25rem;
+    margin: 0.2rem 0 1.35rem;
+  }
+
+  .shell .archive .periods button {
+    font-size: 0.9rem;
+  }
+
+  .shell .archive .page-head .inline {
+    gap: 0;
+  }
+
+  .shell .atlas .curve .segments button,
+  .shell :is(.atlas, .archive) .study .toggle button {
+    font-size: 0.82rem;
+    padding-inline: 0.62rem;
+  }
+
+  .shell .atlas .try-dose {
+    margin: 0.7rem 0;
+    padding-block: 0.2rem;
+  }
+
+  .atlas .timing .scrub {
+    order: 1;
+    flex-basis: 100%;
+  }
+
+  .shell .atlas .paper {
+    height: 12rem;
+    margin-top: 0.6rem;
+  }
+
+  .shell .atlas .legend {
+    gap: 0 0.62rem;
+    font-size: 0.77rem;
+  }
+}
+
+@media (max-width: 380px) {
+  /* Preserve a tap target for each day on phones narrower than 14 × 24px plus margins. */
+  .archive .trends .bars {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    row-gap: 0.75rem;
+  }
+
+  .archive .bars > * > span {
+    height: 5.25rem;
+  }
+
+  .archive .rest-patterns :is(th, td) {
+    padding-inline: 0.09rem;
+  }
+
+  .archive .rest-patterns:has(th:nth-child(4)) thead th {
+    font-size: 0.77rem;
+  }
+
+  .shell .atlas .curve .curve-head h2 {
+    font-size: 1.37rem;
+  }
+
+  .shell .atlas .curve .segments button {
+    padding-inline: 0.5rem;
+    font-size: 0.79rem;
+  }
+
+  .shell .atlas .cups strong {
+    font-size: 1.75rem;
+  }
+
+  .shell .atlas .swap > div {
+    padding-inline: 0.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .archive .bars i,
+  .atlas .dose-track > * {
+    transition:
+      width 0.22s ease,
+      height 0.22s ease;
+  }
+}
+
+/* Make the dates and each match legible on the same paper as the week above. */
+.sleep-comparison header,
+.sleep-comparison summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.sleep-comparison header time {
+  font-size: 0.85rem;
+  font-weight: 550;
+  color: var(--muted);
+}
+.sleep-comparison summary {
+  font-size: 0.92rem;
+  min-height: 44px;
+}
+.sleep-comparison summary::-webkit-details-marker {
+  display: none;
+}
+.sleep-comparison details[open] summary svg {
+  transform: rotate(180deg);
+}
+.sleep-comparison details ul {
+  padding: 0;
+  list-style: none;
+  margin: 0.5rem 0;
+}
+.sleep-comparison li button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto;
+  width: 100%;
+  min-height: 46px;
+  border-radius: 0;
+  border-top: 1px solid var(--rule);
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0;
+  text-align: start;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+.sleep-comparison li button span:last-of-type {
+  text-align: end;
+}
+.sleep-comparison li button[aria-current] {
+  color: var(--accent);
+  font-weight: 700;
+  background: var(--wash);
+}
+.sleep-comparison > div.free-day {
+  padding: 0;
+  border: 0;
+}

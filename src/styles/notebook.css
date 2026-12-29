@@ -1,0 +1,238 @@
+.pet-miso {
+  inset: 22% 24% 18% 40%;
+}
+.scene[data-reaction='3'] .miso-head {
+  transform: rotate(-10deg) translateY(-6px);
+}
+.miso-tail {
+  transform-origin: 338px 212px;
+}
+.scene:not([data-reaction='0']) .miso-tail {
+  animation: tail-flick 0.56s ease-in-out 2;
+}
+@keyframes tail-flick {
+  40% {
+    transform: rotate(-14deg);
+  }
+  75% {
+    transform: rotate(5deg);
+  }
+}
+.notebook,
+.postcard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.notebook {
+  gap: 12px;
+}
+.miso-land {
+  --grass: #8a7984;
+  --hill: #b19fa4;
+  --cloud: #f4eae1ae;
+  overflow: hidden;
+  position: relative;
+  border-radius: 18px;
+  background: #d9cbbf;
+}
+.miso-land .scene {
+  position: relative;
+  transform: translateX(-4%);
+  margin-bottom: -1px;
+}
+.miso-land svg {
+  height: auto;
+}
+.scarf-row,
+.turn-page,
+.card-choices,
+.card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.scarf-row {
+  margin: -9px 0 -8px;
+}
+.scarf-row > span {
+  font-size: 0.91rem;
+  color: var(--muted);
+  margin-right: auto;
+}
+.scarf-row button,
+.turn-page button {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  width: 46px;
+  border-radius: 50%;
+}
+.scarf-row button span {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #1b2238;
+}
+.scarf-row [aria-pressed='true'] span {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.book-page {
+  padding: 7px 15px 15px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 3px 0 var(--line);
+  text-align: center;
+}
+.book-page h3 {
+  overflow-wrap: anywhere;
+  font: 550 1.36rem/1.16 var(--display);
+  letter-spacing: -0.01em;
+  margin: 6px auto;
+  text-wrap: balance;
+}
+.turn-page {
+  margin: -4px -10px 3px;
+  font-size: 0.88rem;
+  color: var(--muted);
+  border-bottom: 1px dashed var(--line);
+}
+.turn-page button {
+  color: var(--accent);
+}
+.turn-page button:disabled {
+  opacity: 0.25;
+}
+.book-page p,
+.notebook .sub,
+.postcard .sub {
+  font-size: 0.89rem;
+  line-height: 1.4;
+}
+.page-caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 10px auto 0;
+  color: var(--accent);
+  font-weight: 710;
+}
+.notebook .sub {
+  margin: 4px 0;
+}
+.back-book {
+  min-height: 44px;
+  margin: -10px 0 4px;
+}
+.postcard {
+  gap: 13px;
+}
+.postcard-preview {
+  width: 100%;
+  aspect-ratio: 5/4;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.postcard-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.postcard label {
+  display: grid;
+  gap: 6px;
+  font-weight: 720;
+  font-size: 0.93rem;
+}
+.postcard input {
+  width: 100%;
+  font-weight: 500;
+  font-size: 1rem;
+  min-width: 0;
+}
+.card-choices {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 3px;
+}
+.card-choices button {
+  flex: 1;
+  min-height: 44px;
+  line-height: 1.2;
+  font-size: 0.89rem;
+  font-weight: 720;
+  border-radius: 13px;
+}
+.card-choices button[aria-pressed='true'] {
+  background: var(--soft);
+  color: var(--accent);
+}
+.card-actions {
+  gap: 10px;
+}
+.card-actions .btn {
+  flex: auto;
+  padding-inline: 8px;
+}
+.card-actions [aria-disabled='true'] {
+  opacity: 0.55;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene .miso-head {
+    transform: none !important;
+  }
+  .scene .pet-heart,
+  .scene:not([data-reaction='0']) .miso-tail {
+    animation: none;
+  }
+}
+.miso-mug {
+  position: absolute;
+  pointer-events: auto;
+  bottom: 0;
+  right: 10%;
+  width: 17%;
+  min-width: 36px;
+  height: 27%;
+  min-height: 35px;
+  border-radius: 45%;
+}
+.scene:has(.miso-mug:is(:hover, :focus-visible)) .miso-mug-art {
+  transform: translate(357px, 183px);
+}
+
+@media (max-width: 600px) {
+  .shell .modal:has(.notebook, .postcard) {
+    border-radius: 22px 22px 0 0;
+  }
+  .shell .send-cat {
+    gap: 4px;
+  }
+}
+@media (max-height: 700px) {
+  .shell .modal:has(.postcard) .modal__head {
+    margin-bottom: 0;
+  }
+  .shell .send-cat {
+    margin-bottom: 6px;
+  }
+  .shell .back-book {
+    margin-block: 0 6px;
+  }
+  .postcard {
+    gap: 8px;
+  }
+  .postcard-preview {
+    width: min(100%, max(207px, 115dvh - 447px));
+    justify-self: center;
+  }
+}

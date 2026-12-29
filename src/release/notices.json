@@ -1,0 +1,49 @@
+{
+  "edition": "December 28, 2026",
+  "support": {
+    "title": "Help & support",
+    "intro": "Demi is an iPhone diary for caffeine and sleep. Start with a drink, a morning rating or a scratch behind Miso’s ears.",
+    "sections": [
+      ["What’s left at bedtime?", "Tap Log drink. Choose a drink or enter the amount on the label. In Science, change the serving or skip your last cup in a preview. Experiments leave the log alone. To fix a real entry, tap the drink in Today."],
+      ["How do I add sleep?", "In Settings, open Sleep & recovery. Tap Connect and choose whether to let Demi read Sleep from Apple Health. Demi checks while it’s open. A watch or another recording source has to record time asleep. Time in bed alone won’t appear."],
+      ["I don’t see a score", "Unlock your iPhone, check the Sleep recordings in Health, then refresh in Sleep & recovery. A sleep session needs at least three hours asleep. If there are no readings, you can still log drinks. Disconnect to use morning ratings on Today."],
+      ["What makes Miso happy?", "Food, a scratch and a game of yarn each fill a heart. A night of sleep or a morning rating can help too. A quiet day costs a heart. If Miso falls asleep, tap his bowl. His garden grows with days of care."],
+      ["How do I invite a friend?", "Open Friends, choose Send Miso and pick a gift. Choose a visiting name for your cat. Demi remembers it on this device. Send the picture or read out the six digits. In Friends, your friend enters the code and taps Invite in. Roll the yarn between the cats to play. Send Miso back makes a picture of them together. There’s no live chat. Recent guests stay on that device until forgotten or replaced."],
+      ["Moving to a new phone", "Before removing Demi, open Settings, then Backups, and export a private JSON file. On your new iPhone, tap Import backup and review the totals. Choose whether to restore settings. Reconnect Sleep separately. Automatic device backups do not include the diary, and exported files omit Apple Health readings and Miso’s care history."],
+      ["When something goes wrong", "Tell us which screen you were on, what you tapped and the iOS version. Leave out health details, visit codes, screenshots of your diary and backup files. We can’t recover a diary from our servers."]
+    ]
+  },
+  "privacy": {
+    "title": "Privacy",
+    "intro": "Demi for iPhone works offline. There’s no account, ad tracking, analytics service or developer copy of your diary.",
+    "sections": [
+      ["What stays on this iPhone", "Demi uses your drinks, recipes, caffeine-free days, schedule, optional weight, goals, notes, morning ratings and preferences to run the diary and make estimates. Recent choices help order the drink list. It also remembers Miso’s care, scarf and up to six recent visit codes. The diary uses iOS file protection and is excluded from automatic backups. Anyone who can use your unlocked phone may be able to read it."],
+      ["Optional sleep access", "If you connect Apple Health, Demi reads sleep intervals, computes sleep duration and wake times, and uses recent summaries to show your goal progress, patterns and Miso’s mood. These readings stay in memory during use. Demi saves your connection preference. It never writes to Apple Health. See the Consumer Health Data Privacy Policy for details."],
+      ["When you choose to share", "Postcards include the drawing and message you choose. Visit codes describe a scarf, a gift and a nickname from a short list. A return card shows both cats and their visiting names. These pictures omit health readings and drink logs. Check-ins can include your goal title. Calendar files can reveal planned times. You choose the recipient, destination app or service. Its own terms apply and copies can persist after you erase Demi."],
+      ["Exports are sensitive", "A JSON export is an unencrypted copy of drinks, recipes, caffeine-free days, manual ratings, goals, private notes and settings, including any weight and saved visits. It excludes Apple Health readings, connection permissions and Miso’s care history. Store files privately. Delete unwanted copies separately, including from cloud storage and Recently Deleted."],
+      ["Retention and deletion", "Demi keeps your diary until you erase it or delete the app. In Settings, open Backups and choose Erase personal data. This stops sleep sync and clears your diary, preferences, care and visits. Original Apple Health records and exported files stay where you put them. You can also remove Sleep access in Health."],
+      ["Support and external sites", "Opening a study leaves Demi for a third-party site. If you email support, we receive your address and what you send through our email provider. We use this to respond, handle requests and meet legal obligations. We keep correspondence only as needed for those purposes. Please keep health information out of email. We do not sell personal data or share it for targeted advertising."]
+    ]
+  },
+  "health-privacy": {
+    "title": "Consumer Health Data Privacy Policy",
+    "intro": "This policy covers the iPhone app. Your diary and sleep readings are processed on your device. They are not sent to the developer.",
+    "sections": [
+      ["Data, sources and purposes", "From you or a backup you choose, Demi uses caffeine amounts, drinks, times, sleep goals, morning ratings, schedule, personal goals, notes and optional body weight. It estimates caffeine over time, compares diary patterns and adjusts Miso’s reactions. The estimates are informational."],
+      ["Apple Health", "With permission, Demi reads Sleep Analysis intervals from Apple Health. It combines overlapping sleep stages and calculates up to 14 mornings of duration and wake times. It uses these summaries in memory for sleep goal scores, comparisons and Miso’s behavior. A score describes time against your goal. It cannot measure sleep quality. Demi stores no Apple Health samples or summaries in your diary or exports."],
+      ["Recipients", "The app sends no consumer health data to the developer, affiliates, advertisers, data brokers or other third parties. We do not sell health data. If you choose to export a diary or send a message, your selected recipients and services can receive the information you include. A diary backup includes manual health entries. A visit code contains no health data."],
+      ["Your controls", "Review entries on Today and in Patterns. In Settings, open Sleep & recovery and disconnect to remove synced readings from Demi. You can also turn off Sleep access in Health. Use Backups to export or erase your diary. These controls leave your original Health records untouched. Delete any external copies separately."],
+      ["Requests and appeals", "Use the contact below to request confirmation, access, deletion, details of any recipients, withdrawal of consent or help exercising your rights. We may need to verify a request. We cannot retrieve a diary stored only on your phone. Please do not email health records. If you disagree with a decision, reply with the subject Privacy appeal and explain why. You can also contact your local privacy regulator or state attorney general."]
+    ]
+  },
+  "terms": {
+    "title": "Terms of use",
+    "intro": "Demi is a personal wellness diary for adults aged 18 and over. Using Apple Health and sharing anything with others are optional.",
+    "sections": [
+      ["Estimates have limits", "Drink content and caffeine clearance vary. The curve, suggestions, sleep score, patterns and Miso’s reactions are estimates or illustrations. They cannot establish a safe dose, sleep quality, fitness to drive or a diagnosis. Consult a qualified healthcare professional before making medical decisions. Never delay medical care based on Demi."],
+      ["Use and sharing", "Use Demi for your own diary. Only share material you have permission to send. Respect other people’s privacy and avoid including health details in cards or support requests. A visiting code can be reused by anyone who sees it. It creates a local character and grants no access to a diary."],
+      ["Your data", "Your diary lives on your iPhone. You are responsible for keeping any exports private. Deleting the app, erasing the diary or losing the device may permanently remove your records. Check your export before relying on it."],
+      ["License and local rights", "The App Store license applicable to your download governs the software. These terms do not limit mandatory rights under applicable law. External websites and services have their own terms and privacy practices."]
+    ]
+  }
+}

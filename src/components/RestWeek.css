@@ -1,0 +1,149 @@
+.rest-week {
+  container-type: inline-size;
+}
+.rest-week-heading,
+.rest-week .week-top,
+.rest-week-links,
+.rest-week-links a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.rest-week-heading span,
+.rest-week .week-top small,
+.rest-week-links a,
+.rest-week-links summary {
+  font-size: 0.85rem;
+  font-weight: 550;
+  color: var(--muted);
+}
+
+.rest-week .week-top {
+  margin-block: 1rem;
+  justify-content: flex-start;
+  gap: 0.5rem clamp(1rem, 5cqi, 2.5rem);
+}
+
+.rest-week .night-print {
+  width: clamp(4.25rem, 22cqi, 5.5rem);
+}
+
+.shell .rest-week .week-top strong {
+  font: 390 clamp(3.4rem, 16cqi, 5.2rem)/1 var(--serif);
+  color: var(--pen-caffeine);
+  letter-spacing: -0.06em;
+}
+
+.rest-week .week-top small {
+  letter-spacing: 0;
+  font-family: var(--sans, var(--display));
+}
+
+.rest-week .week-top > div {
+  flex: 1 1 8.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.rest-week .week-top p {
+  margin: 0.15rem 0 0;
+  font-size: 0.85rem;
+  font-weight: 450;
+}
+
+.rest-week .week-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0;
+  margin: 0.5rem 0 1rem;
+}
+
+.rest-week .week-days button {
+  place-items: center;
+  min-height: 44px;
+  gap: 0.4rem;
+  padding: 0.45rem 0;
+  color: var(--muted);
+  font-weight: 510;
+  font-size: 0.8rem;
+  border-radius: 0;
+  overflow-wrap: anywhere;
+}
+
+.rest-week .week-days button[aria-current] {
+  color: var(--sun);
+  box-shadow: inset 0 -2px var(--sun);
+}
+
+.night-dial {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: min(92%, 3.5rem);
+  aspect-ratio: 1;
+  color: var(--ink);
+  font-size: clamp(0.7rem, 3cqi, 0.94rem);
+  font-weight: 660;
+  letter-spacing: -0.04em;
+}
+
+.night-dial:not([data-rating]) {
+  color: inherit;
+}
+.night-dial[data-rating='rested'] {
+  color: var(--pen-caffeine);
+}
+.night-dial[data-rating='so-so'] {
+  color: var(--ink);
+}
+.night-dial > svg:first-child {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.night-dial circle:first-child {
+  stroke: color-mix(in srgb, var(--muted) 40%, var(--surface));
+}
+.night-dial .lucide-plus {
+  width: 37%;
+  height: auto;
+}
+
+.rest-week-links {
+  border-top: 1px solid var(--line);
+  padding-top: 0.35rem;
+  margin-bottom: -0.65rem;
+  row-gap: 0;
+}
+
+.rest-week-links a,
+.rest-week-links summary {
+  gap: 0.25rem;
+  text-decoration: none;
+  min-height: 44px;
+}
+.rest-week-links a {
+  color: var(--pen-caffeine);
+}
+.rest-week-links details[open] {
+  width: 100%;
+}
+.rest-week-links details p {
+  margin: 0 0 0.75rem;
+  max-width: 62ch;
+}
+
+@media (hover: hover) {
+  .rest-week .week-days button:hover {
+    color: var(--ink);
+    background-color: color-mix(in srgb, var(--ink) 7%, transparent);
+  }
+  .rest-week-links a:hover,
+  .rest-week-links summary:hover {
+    color: var(--ink);
+  }
+}

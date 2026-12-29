@@ -1,0 +1,45 @@
+.health-files {
+  border-top: 1px solid var(--line);
+  padding-block: 8px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.health-files[open] {
+  padding-bottom: 18px;
+}
+.health-files summary {
+  min-height: 48px;
+  gap: 12px;
+  font-size: 15px;
+}
+.health-files summary span {
+  flex: 1;
+}
+.health-files p {
+  max-width: 58ch;
+  margin: 6px 0 12px;
+  line-height: 1.52;
+}
+.health-files .health-filename {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.health-files [role='alert'] {
+  color: var(--warn);
+  margin-top: 12px;
+}
+.health-files progress {
+  width: 100%;
+  accent-color: var(--accent);
+}
+.health-file-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  margin-top: 12px;
+}
+.health-file-actions button {
+  font-size: 14px;
+  min-height: 44px;
+}

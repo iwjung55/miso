@@ -1,0 +1,291 @@
+/* The menu keeps the first six familiar drinks in reach. Extra choices open in place. */
+.drink-dialog--picker {
+  --max-height: min(690px, 89dvh);
+}
+.drink-dialog--picker .drink-dialog__inner > header {
+  margin-bottom: 4px;
+}
+.drink-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.drink-search label {
+  flex: 1;
+}
+.drink-search label svg {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+.drink-dialog--picker .drink-search input[type='search'] {
+  appearance: none;
+  background: var(--soft);
+  border: 1px solid transparent;
+  border-radius: 14px;
+  padding-inline: 40px 44px;
+  outline-offset: 1px;
+}
+.drink-search input::-webkit-search-cancel-button {
+  appearance: none;
+}
+.drink-search .drink-tool {
+  position: absolute;
+  right: 0;
+}
+.picker-browse,
+.picker-tools,
+.picker-browse button,
+.picker-tools button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.picker-browse,
+.picker-tools {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.picker-browse {
+  padding: 6px 0 0;
+  column-gap: 18px;
+}
+.picker-browse h3 {
+  margin-right: auto;
+  font: 490 1.35rem/1.2 var(--serif);
+  letter-spacing: -0.03em;
+}
+.picker-browse button,
+.picker-tools button,
+.picker-filters button {
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 9px;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 540;
+}
+.picker-browse h3 button {
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--ink);
+  padding-top: 4px;
+}
+.picker-browse h3 svg {
+  margin-top: -4px;
+}
+.picker-browse button[aria-expanded='true'] svg,
+.picker-tools button[aria-expanded='true'] svg:last-child {
+  transform: rotate(180deg);
+}
+.picker-filters {
+  display: grid;
+  padding-bottom: 10px;
+  gap: 4px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.picker-filters button {
+  background: var(--paper);
+}
+.picker-filters button:first-child {
+  grid-column: 1 / -1;
+}
+.picker-filters button[aria-pressed='true'] {
+  color: var(--surface);
+  background: var(--key);
+}
+.drink-results > .drink-note {
+  padding-block: 6px;
+}
+.drink-results li {
+  position: relative;
+}
+.drink-results li + li::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline: 60px 0;
+  height: 1px;
+  background: color-mix(in srgb, var(--line) 66%, transparent);
+}
+.drink-dialog--picker .drink-results .cup-icon {
+  width: 48px;
+  height: 48px;
+}
+.drink-results .drink-mg {
+  margin-right: 4px;
+  font-weight: 600;
+}
+.drink-results .drink-name {
+  font-weight: 580;
+  letter-spacing: -0.015em;
+}
+.drink-results .drink-name small {
+  color: var(--muted);
+  letter-spacing: 0;
+  font-weight: 425;
+  font-size: 0.845rem;
+}
+.drink-pick.drink-repeat {
+  width: 100%;
+  color: var(--accent);
+  margin: 0 0 4px;
+  padding-inline: 8px 12px;
+  gap: 2px;
+  background: var(--paper);
+  border-radius: 14px;
+}
+.drink-repeat + .drink-repeat {
+  margin-top: 6px;
+}
+.picker-timing {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+.drink-dialog--picker .picker-timing {
+  order: 1;
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+}
+.picker-timing p {
+  color: var(--muted);
+  font-size: 0.85rem;
+  padding-block: 3px;
+}
+.picker-clock {
+  order: -1;
+  margin-bottom: 6px;
+}
+.picker-clock .drink-choices {
+  display: flex;
+  flex-wrap: wrap;
+}
+.picker-clock .drink-choices button {
+  min-width: 44px;
+  flex: 1 0 auto;
+}
+.picker-clock .drink-time {
+  margin-block: 12px;
+}
+.picker-tools {
+  column-gap: 10px;
+}
+.picker-tools button:first-child {
+  line-height: 1.35;
+  text-align: left;
+}
+.picker-switch {
+  width: 17px;
+  height: 17px;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  border: 1.25px solid var(--muted);
+}
+.picker-tools button[aria-checked='true'] .picker-switch {
+  color: var(--surface);
+  border-color: var(--key);
+  background: var(--key);
+}
+.picker-form > .last-amount {
+  justify-self: start;
+  min-height: 44px;
+  margin-block: -4px;
+}
+.picker-form .drink-description {
+  padding-block: 8px;
+}
+.picker-form .drink-description .cup-icon {
+  width: 68px;
+  height: 68px;
+}
+.picker-form .drink-description .drink-name {
+  font-size: 1.15rem;
+}
+.picker-form .drink-description .drink-name small {
+  font-size: 0.88rem;
+}
+.picker-form > .drink-choices {
+  padding: 3px;
+  background: var(--soft);
+  border-radius: 13px;
+  border: 0;
+  display: flex;
+  flex-wrap: wrap;
+}
+.picker-form > .drink-choices button {
+  padding-inline: 6px;
+  min-width: 44px;
+  flex: 1 0 auto;
+  border-radius: 10px;
+  font-size: 0.9rem;
+}
+.picker-form > .drink-choices .serving-fraction {
+  font-size: 1.08rem;
+}
+.picker-form > .drink-choices [aria-pressed='true'] {
+  background: var(--surface);
+  box-shadow: 0 1px 4px #122c491a;
+  color: var(--ink);
+  font-weight: 620;
+}
+.picker-form > .drink-choices [aria-pressed='true']::after {
+  content: none;
+}
+.picker-form > .drink-tag {
+  margin-top: -4px;
+}
+.picker-form > .text-link {
+  margin-block: -4px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.picker-form .picker-timing {
+  margin-bottom: -4px;
+}
+.picker-form .btn--key {
+  min-height: 50px;
+}
+.picker-browse button:active,
+.picker-tools button:active,
+.picker-filters button:enabled:active {
+  background: var(--soft);
+  color: var(--key);
+}
+@media (max-width: 600px) {
+  .drink-dialog--picker {
+    --max-height: min(calc(680px + env(safe-area-inset-bottom)), 92dvh);
+  }
+}
+@media (max-width: 360px) {
+  .picker-tools,
+  .picker-browse {
+    column-gap: 8px;
+  }
+  .picker-tools button,
+  .picker-browse > button {
+    gap: 4px;
+    font-size: 0.82rem;
+  }
+  .drink-dialog--picker .drink-results .cup-icon {
+    width: 42px;
+    height: 42px;
+  }
+  .drink-results li + li::before {
+    left: 50px;
+  }
+}
+
+@media (max-height: 540px) {
+  .drink-dialog--picker {
+    --max-height: 96dvh;
+  }
+  .drink-results {
+    min-height: 80px;
+  }
+}

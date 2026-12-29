@@ -1,0 +1,272 @@
+/* Let the same illustrated shore span Today and Friends. Keep the controls
+   outside the painting, including with larger type and a short screen. */
+.visit {
+  --visit-inset: clamp(19px, 6vw, 30px);
+  max-width: 530px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 15px;
+  text-align: center;
+  padding-inline: var(--visit-inset);
+  color: var(--ink);
+}
+.visit-view {
+  width: calc(100% + 2 * var(--visit-inset));
+  margin: env(safe-area-inset-top) calc(-1 * var(--visit-inset)) 0;
+  aspect-ratio: 1.1;
+  position: relative;
+  isolation: isolate;
+  background: #f4e9d8 center bottom / cover no-repeat;
+}
+.shell .visit-view .tea-scene {
+  position: absolute;
+  inset: auto 0 0;
+  pointer-events: none;
+  mix-blend-mode: normal;
+  width: 95%;
+  margin-inline: auto;
+  background: transparent;
+  border-radius: 0;
+  filter: drop-shadow(0 2px 1px #14213920);
+}
+.visit-view .tea-scene > path:first-child {
+  opacity: 0.18;
+}
+.shell .visit h1 {
+  font-size: clamp(32px, 8.7vw, 40px);
+  letter-spacing: -0.045em;
+  margin: 11px 0 -5px;
+  text-wrap: balance;
+}
+.visit h1:focus {
+  outline: none;
+}
+.shell .visit h2 {
+  font-family: inherit;
+  letter-spacing: normal;
+}
+.visit .visit-back {
+  color: var(--ink);
+  text-decoration: none;
+}
+@media (min-width: 531px) {
+  .visit-view {
+    border-radius: 0 0 6px 6px;
+  }
+}
+.visit p {
+  margin: 0;
+  font-size: 0.945rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.visit-name {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.94rem;
+}
+.visit .visit-name select {
+  width: auto;
+  min-height: 44px;
+  padding-inline: 0.8rem;
+  font-size: 1rem;
+}
+.visit form,
+.visit section {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+.visit form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 12px;
+}
+.visit form label,
+.shell .visit h2 {
+  grid-column: 1/-1;
+  font-size: 0.91rem;
+  font-weight: 600;
+}
+.visit input {
+  width: 100%;
+  min-width: 0;
+  font-size: 1.1rem;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+}
+.visit button {
+  min-height: 46px;
+}
+.visit-gifts,
+.visit-guest,
+.visit-guest button,
+.visit-gifts button,
+.visit-back {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+.visit-guest button:first-child {
+  flex: 1;
+  font-size: 1rem;
+}
+.visit-guest small {
+  margin-left: auto;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+.visit-guest button:last-child {
+  width: 44px;
+}
+.visit-gifts button {
+  flex: 1;
+  padding: 11px 2px;
+  flex-direction: column;
+  font-size: 0.91rem;
+  border-radius: 12px;
+  background: var(--surface);
+}
+.visit-gifts button[aria-pressed='true'] {
+  color: var(--seal);
+  box-shadow: inset 0 0 0 1.5px;
+}
+.visit-number {
+  font: 470 2.45rem/1.1 var(--serif);
+  letter-spacing: 0.06em;
+}
+.visit-back {
+  justify-self: center;
+  margin: -6px 0;
+  font-size: 0.95rem;
+}
+.visit-note {
+  color: var(--muted);
+  font-size: 0.81rem;
+  line-height: 1.45;
+}
+.visit [role='status']:empty {
+  display: none;
+}
+.visit [role='alert'] {
+  color: var(--warn);
+}
+.visit .btn:disabled {
+  opacity: 0.6;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .visit button {
+    transition: transform 0.2s ease-out;
+  }
+  .visit button:active:not(.visit-yarn) {
+    transform: scale(0.96);
+  }
+  /* A visitor answers with a second cookie. Stop each on its side of the table. */
+  .visit:not(.visit-postcard) .pass-cookie {
+    animation-name: offer-at-tea;
+  }
+}
+@keyframes offer-at-tea {
+  0% {
+    opacity: 0;
+    transform: translate(2px, 26px);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(18px, 26px);
+  }
+  50%,
+  83% {
+    opacity: 1;
+    transform: translate(42px, 26px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(42px, 26px);
+  }
+}
+
+.visit-view {
+  container-type: inline-size;
+}
+.visit .visit-yarn {
+  position: absolute;
+  left: 0;
+  bottom: 7.2cqw;
+  height: max(48px, 11cqw);
+  width: max(48px, 11cqw);
+  translate: calc(var(--roll, 27cqw) - 50%) 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: pan-y;
+  transition: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.visit .visit-yarn svg {
+  width: 8.7cqw;
+  transform: rotate(var(--spin, 0deg));
+  filter: drop-shadow(0 1px 1px #19294255);
+}
+.shell .visit .visit-yarn:active {
+  cursor: grabbing;
+  scale: 1;
+  transform: none;
+}
+.visit .visit-yarn:active svg {
+  scale: 1.06;
+}
+.visit .visit-gifts button,
+.visit .visit-back {
+  touch-action: manipulation;
+}
+.visit button:active:not(.visit-yarn) {
+  transition-duration: 80ms;
+}
+.visit [role='status'].visit-reaction {
+  min-height: 2.9em;
+}
+.visit-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 26px;
+}
+.visit-postcard .tea-scene * {
+  animation: none;
+}
+@media (prefers-contrast: more) {
+  .visit-gifts button {
+    outline: 1px solid currentColor;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .visit .visit-yarn svg {
+    transform: none;
+  }
+}
+.visit-number {
+  -webkit-user-select: all;
+  user-select: all;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-height: 700px) and (orientation: portrait) {
+  .visit {
+    gap: 10px;
+  }
+  .visit-gifts button {
+    padding: 8px 0;
+    gap: 5px;
+  }
+  .visit [role='status'].visit-reaction {
+    min-height: 1.45em;
+  }
+}

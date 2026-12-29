@@ -1,0 +1,92 @@
+.shell .next-cup.cup-plan {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  width: 100%;
+  padding: 12px 14px;
+  margin: 0 0 8px;
+  background: color-mix(in srgb, var(--accent) 5%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--accent) 14%, var(--line));
+  border-radius: 16px;
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.32;
+  text-align: left;
+  text-decoration: none;
+}
+.cup-plan .plan-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+  color: var(--accent);
+  margin-right: 12px;
+}
+.cup-plan .plan-icon > svg:first-child {
+  width: 34px;
+  height: 34px;
+}
+.cup-plan .plan-icon > svg.lucide {
+  width: 24px;
+  height: 24px;
+}
+.cup-plan .plan-copy {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.cup-plan .plan-copy b {
+  display: block;
+  font-size: 1rem;
+  letter-spacing: -.02em;
+  font-weight: 660;
+}
+.cup-plan .plan-copy em {
+  margin-left: 3px;
+  font-style: normal;
+  white-space: nowrap;
+  color: var(--accent);
+}
+.cup-plan .plan-copy small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: .8125rem;
+  text-wrap: pretty;
+}
+.cup-plan .plan-action {
+  flex: none;
+  margin-inline: 12px 4px;
+  color: var(--accent);
+  font-size: .8125rem;
+  font-weight: 620;
+}
+.cup-plan > svg:last-child {
+  width: 17px;
+  height: 17px;
+  color: var(--accent);
+}
+@media (max-width: 520px) {
+  .cup-plan .plan-action {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+}
+@media (max-width: 365px) {
+  .shell .next-cup.cup-plan {
+    padding-inline: 10px;
+  }
+  .cup-plan .plan-icon {
+    margin-right: 7px;
+  }
+}
+@media (hover: hover) {
+  .shell .next-cup.cup-plan:hover {
+    border-color: var(--accent);
+  }
+}
+.shell .next-cup.cup-plan:active {
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+}

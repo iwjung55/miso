@@ -1,0 +1,1052 @@
+/* Quiet pigment, uncoated paper, and the same pen line in the chart and menu. */
+:root {
+  font-weight: 435;
+  --action: var(--paper);
+  --glint: var(--accent);
+}
+body {
+  background-image: url('../art/paper.svg');
+  min-height: 100svh;
+  padding-inline: max(21px, env(safe-area-inset-left), env(safe-area-inset-right));
+}
+.shell main h1,
+.notice-page h1 {
+  font: 445 clamp(42px, 8.8vw, 55px)/1.05 var(--serif);
+  letter-spacing: -0.046em;
+}
+.shell main h2,
+.shell .modal h2,
+.notice-page h2 {
+  font: 520 25px/1.15 var(--serif);
+  letter-spacing: -0.036em;
+}
+.shell .mast {
+  border: 0;
+  gap: 2px;
+}
+.shell .mast .brand {
+  gap: 6px;
+  color: var(--ink);
+  margin-left: -5px;
+}
+.shell .mast .brand span {
+  font: italic 535 30px/1 var(--serif);
+  letter-spacing: -0.048em;
+  padding-top: 6px;
+}
+.shell .mast :is(button, a):not(.brand) {
+  color: var(--ink);
+  background: transparent;
+  width: 44px;
+  height: 44px;
+}
+.shell .mast :is(button, a):not(.brand) svg {
+  stroke-width: 1.5;
+}
+.shell .vista {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  align-items: center;
+  justify-content: initial;
+  min-height: 0;
+  padding: 10px 0 17px;
+  color: var(--ink);
+  overflow: visible;
+}
+.vista:before,
+.club-tea:before {
+  display: none;
+}
+.shell .vista h1 {
+  grid-row: 1;
+  font-size: clamp(40px, 10.5vw, 55px);
+  font-weight: 455;
+  line-height: 1;
+  letter-spacing: -0.048em;
+  margin: 0 0 1px;
+}
+.shell .vista .greeting {
+  grid-row: 2;
+  color: var(--muted);
+  font: 430 13px/1.1 var(--display);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.vista .club-miso {
+  grid-area: 1/2/3/3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: end;
+  margin: 0;
+}
+.vista .club-miso .care {
+  font: 460 13px/1.5 var(--display);
+  letter-spacing: -0.012em;
+  display: grid;
+  padding: 0 13px 0 0;
+  min-width: 0;
+}
+.vista .club-miso .care b {
+  font-weight: 510;
+}
+.vista .club-miso .care span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+.vista .club-miso .care .open-notebook {
+  padding: 0;
+}
+.vista .miso-seal,
+.vista .miso-seal .orbit-cat {
+  height: 47px;
+  width: 52px;
+}
+.shell .briefing {
+  gap: 2px;
+  margin: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.day-progress {
+  min-width: 0;
+}
+.shell .mini-forecast {
+  position: relative;
+  display: grid;
+  background: transparent;
+  isolation: isolate;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0 5px;
+  padding: 12px 0 0;
+  border-block: 1px solid var(--line);
+  border-inline: 0;
+  color: var(--ink);
+}
+.shell .mini-forecast > a {
+  grid-column: 1;
+  justify-content: start;
+  min-height: 42px;
+  gap: 4px;
+  color: var(--ink);
+}
+.shell .mini-forecast h2 {
+  font: 550 16px/1.2 var(--display);
+  letter-spacing: -0.02em;
+  color: inherit;
+}
+.mini-forecast > a svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.55;
+  color: var(--muted);
+}
+.mini-forecast :is(.mini-forecast-example, .forecast-serving, p) {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  font-size: 12px;
+  letter-spacing: -0.01em;
+  font-weight: 460;
+  min-height: 44px;
+  justify-content: end;
+  text-align: right;
+  line-height: 1.35;
+  gap: 7px;
+  max-width: 159px;
+  overflow-wrap: anywhere;
+}
+.mini-forecast :is(.forecast-serving, .mini-forecast-example[aria-pressed='true']) {
+  color: var(--accent);
+}
+.mini-forecast .mini-forecast-example i {
+  background: var(--muted);
+  flex-shrink: 0;
+}
+.mini-forecast .mini-forecast-example i:before {
+  background: var(--paper);
+}
+.mini-forecast .mini-forecast-example[aria-pressed='true'] i {
+  background: var(--accent);
+}
+.mini-forecast .mini-forecast-example[aria-pressed='true'] i:before {
+  background: var(--paper);
+}
+.forecast-art {
+  grid-area: 2/2;
+  position: relative;
+  align-self: center;
+  justify-self: end;
+  width: 126px;
+  height: 106px;
+  border-radius: 6px;
+}
+.forecast-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  mix-blend-mode: multiply;
+}
+.forecast-art svg {
+  position: absolute;
+  right: -1px;
+  bottom: 0;
+  padding: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: var(--accent);
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.shell .forecast-art:is(:hover, :focus-visible) svg {
+  background: var(--key);
+  color: var(--paper);
+}
+.mini-forecast .mini-forecast-readout {
+  grid-area: 2/1/3/3;
+  justify-self: start;
+  display: grid;
+  grid-template-columns: auto min-content;
+  color: var(--muted);
+  gap: 0 9px;
+  align-items: center;
+  font-size: 14px;
+  line-height: 1.35;
+  letter-spacing: -0.012em;
+}
+.mini-forecast .mini-forecast-readout b {
+  color: var(--ink);
+  font: 420 clamp(60px, 17vw, 78px)/1.04 var(--serif);
+  letter-spacing: -0.048em;
+  white-space: nowrap;
+}
+.mini-forecast .mini-forecast-readout[data-digits='4'] b {
+  font-size: clamp(40px, 11vw, 65px);
+}
+.mini-forecast .mini-forecast-readout[data-digits='5'] b {
+  font-size: clamp(32px, 9vw, 55px);
+}
+.mini-forecast .mini-forecast-readout small {
+  font-family: var(--serif);
+  font-size: 0.39em;
+  font-weight: 425;
+  letter-spacing: -0.04em;
+  color: var(--key);
+  margin-left: -4px;
+}
+.mini-forecast .mini-forecast-readout span {
+  grid-column: 1/-1;
+  grid-row: 2;
+  margin-top: 4px;
+}
+.mini-forecast .mini-forecast-readout button {
+  grid-column: 2;
+  grid-row: 1;
+}
+.mini-forecast .mini-forecast-plot {
+  grid-column: 1/-1;
+  width: auto;
+  margin: 10px 5px 7px;
+  height: clamp(96px, 14svh, 134px);
+  min-height: 0;
+  color: var(--glint);
+}
+.mini-forecast .mini-forecast-plot i {
+  background: var(--accent);
+  border: 2px solid var(--paper);
+  width: 13px;
+  height: 13px;
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.mini-forecast-plot:focus-within {
+  outline: none;
+}
+.mini-forecast-plot:has(input:focus-visible) {
+  outline: 2px solid var(--glint);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.mini-forecast .mini-forecast-axis,
+.mini-forecast .mini-forecast-note,
+.mini-forecast .forecast-baseline {
+  grid-column: 1/-1;
+  font-size: 12px;
+  margin-bottom: 8px;
+  color: var(--muted);
+}
+.mini-forecast .mini-forecast-note {
+  font-size: 13px;
+  border: 0;
+  padding: 6px 0 15px;
+  margin: 0;
+}
+.mini-forecast .mini-forecast-note b {
+  color: var(--ink);
+  font-weight: 525;
+}
+.mini-forecast .mini-forecast-note span:before {
+  border-width: 1px;
+  border-color: var(--accent);
+}
+.mini-forecast .mini-forecast-axis {
+  font-size: 11px;
+}
+.day-progress .instruments {
+  border: 0;
+  padding: 19px 0;
+}
+.day-progress .instruments a {
+  padding-left: 11%;
+  color: var(--ink);
+}
+.day-progress .instruments .reading {
+  grid-area: 1/1;
+  border: 0;
+  padding-left: 0;
+}
+.day-progress .instruments .rest-badge {
+  grid-area: 1/3;
+  border-left: 1px solid var(--line);
+}
+.day-progress .instruments strong {
+  font: 465 34px/1.05 var(--serif);
+  letter-spacing: -0.044em;
+  margin: 6px 0 3px;
+}
+.day-progress .instruments strong small {
+  font-size: 14px;
+  font-weight: 405;
+  margin-left: 1px;
+}
+.day-progress .instruments a span {
+  font-size: 12px;
+  font-weight: 480;
+  gap: 5px;
+  letter-spacing: -0.014em;
+}
+.day-progress .instruments em {
+  font-size: 11.5px;
+}
+.day-progress .instruments svg {
+  width: 15px;
+  height: 15px;
+}
+.day-progress .instruments svg:last-child {
+  display: none;
+}
+.shell .daily-log {
+  gap: 18px;
+}
+.shell .daily-log .cup-plan {
+  border: 1px solid #ded8c9;
+  border-radius: 10px;
+  color: var(--ink);
+  background: #f4efe3;
+  padding: 14px;
+}
+.shell .cup-plan .plan-copy b {
+  font-size: 15px;
+  font-weight: 530;
+}
+.shell .cup-plan .plan-icon {
+  color: var(--accent);
+}
+.shell .shelf-menu .stamped {
+  color: var(--paper);
+}
+.shell .shelf-head .text-btn {
+  font-weight: 475;
+}
+.shell .shelf-head .toggle {
+  border-radius: 100px;
+}
+.shell .daily-log .shelf-menu {
+  gap: 0 16px;
+  margin-top: 6px;
+}
+.shell .shelf-menu .cup-icon svg {
+  width: 100%;
+  height: 100%;
+}
+.shell .shelf-menu button {
+  min-height: 66px;
+  border-top: 0;
+  border-bottom: 1px solid var(--line);
+}
+.shell .shelf-menu button .shelf-label {
+  font-weight: 490;
+  font-size: 14px;
+}
+.sleep-check .health-link {
+  color: var(--ink);
+  border-block: 1px solid var(--line);
+  gap: 10px;
+}
+.sleep-check .health-link > svg {
+  color: var(--accent);
+}
+.sleep-check .health-link b {
+  font-size: 15px;
+  font-weight: 535;
+}
+.sleep-check .health-link small {
+  font-size: 12px;
+}
+.sleep-check .rest-morning {
+  background: transparent;
+  border: 0;
+  padding: 13px 0 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.sleep-check .rest-morning p {
+  font-size: 14px;
+  font-weight: 510;
+}
+.shell .sleep-check .rest-morning .rest-answers {
+  display: flex;
+  flex: 1 0 min(250px, 100%);
+  gap: 5px;
+  margin: 0;
+  align-items: center;
+}
+.shell .sleep-check .rest-answers .btn {
+  flex: 1;
+  font-size: 13px;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  min-height: 43px;
+  padding: 6px;
+}
+.sleep-check .rest-skip {
+  min-height: 40px;
+  margin: 0;
+}
+.shell .snackbar {
+  border-radius: 18px;
+  box-shadow: 0 8px 32px #0005;
+}
+.shell .snackbar .btn {
+  color: var(--paper);
+}
+.shell .btn,
+.shell .toggle,
+.shell .toggle button {
+  border-radius: 13px;
+  font-weight: 535;
+}
+.shell .toggle {
+  background: var(--soft);
+  padding: 4px;
+}
+.shell .toggle button {
+  border-radius: 11px;
+}
+.shell .toggle button[aria-pressed='true'] {
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: 0 1px 4px #0002;
+}
+.shell .shelf-head .toggle button {
+  border-radius: 100px;
+}
+.shell .btn.btn--key,
+.shell .dock .add-round,
+.shell .btn[aria-pressed='true'],
+.shell .sleep-check .rest-answers .btn[aria-pressed='true'] {
+  background: var(--key);
+  color: var(--action);
+  border-color: transparent;
+}
+.shell .health-page .health-files {
+  background: var(--surface);
+  border: 0;
+  border-radius: 16px;
+  padding: 7px 16px;
+  margin-bottom: 13px;
+}
+.shell .health-files[open] {
+  padding-bottom: 16px;
+}
+.health-files summary {
+  display: flex;
+  align-items: center;
+  color: var(--key);
+  font-weight: 550;
+}
+.health-files summary::-webkit-details-marker {
+  display: none;
+}
+.health-files[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.shell .health-files .health-file-actions button.btn {
+  background: var(--key);
+  color: var(--paper);
+  border: 0;
+}
+.shell .night-breakdown {
+  background: var(--surface);
+  border-radius: 18px;
+}
+.shell .night-breakdown h2 {
+  font-family: var(--display);
+  font-weight: 340;
+}
+.shell .week-top strong {
+  font-weight: 440;
+}
+.shell .panel {
+  box-shadow: none;
+}
+.shell .atlas .curve,
+.shell .rest-week {
+  margin: 22px 0 0;
+  padding: 18px 0 16px;
+  border-block: 1px solid var(--line);
+  border-inline: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.shell .atlas .study {
+  padding: 18px 0 12px;
+  background: transparent;
+  border-radius: 0;
+  margin: 0;
+}
+.shell .atlas .curve h2,
+.shell .rest-week h2 {
+  font-size: 21px;
+}
+.shell .atlas .curve .segments {
+  border-radius: 22px;
+  background: var(--surface);
+}
+.shell .atlas .curve .segments button {
+  border-radius: 20px;
+}
+.shell .atlas .curve .segments button[aria-pressed='true'] {
+  background: var(--soft);
+}
+.shell .atlas .curve .curve-head {
+  align-items: center;
+}
+.shell .shelf-menu .cup-icon {
+  color: var(--accent);
+}
+.shell .shelf-menu .shelf-plus {
+  color: var(--muted);
+}
+.shell .shelf-menu button:is(:hover, :focus-visible) .shelf-plus {
+  color: var(--action);
+  background: var(--key);
+}
+.shell .shelf-menu .cup-icon {
+  filter: none;
+}
+.shell .shelf-menu button[aria-pressed='true'] {
+  box-shadow: none;
+  background: var(--soft);
+  border-radius: 12px;
+}
+
+.shell svg.lucide {
+  stroke-width: 1.65;
+}
+@media (max-width: 959px) {
+  .shell .dock {
+    width: min(100vw, 540px);
+    bottom: 0;
+    padding: 8px max(8px, env(safe-area-inset-left)) calc(7px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: #fcf9f1fa;
+    -webkit-backdrop-filter: blur(25px);
+    backdrop-filter: blur(25px);
+  }
+  .shell .dock:before {
+    display: none;
+  }
+  .shell .dock nav {
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr min(17vw, 77px) 1fr 1fr;
+  }
+  .shell .dock nav a:nth-child(3) {
+    grid-column: 4;
+  }
+  .shell .dock nav a {
+    font-size: 11px;
+    font-weight: 460;
+    gap: 4px;
+  }
+  .shell .dock nav [aria-current] {
+    color: var(--accent);
+    background: transparent;
+  }
+  .shell .dock nav [aria-current] svg {
+    stroke-width: 2;
+  }
+  .shell .dock .add-round {
+    position: absolute;
+    border-radius: 50%;
+    height: 48px;
+    width: 48px;
+    box-shadow: 0 4px 18px #0002;
+  }
+  .shell .mast {
+    padding-block: calc(env(safe-area-inset-top) + 9px) 4px;
+    margin-right: -9px;
+  }
+  .shell:has(.vista) .mast {
+    position: absolute;
+    z-index: 1;
+    top: calc(env(safe-area-inset-top) + 16px);
+    right: 0;
+    padding: 0;
+    gap: 0;
+  }
+  .shell:has(.vista) .mast .brand {
+    display: none;
+  }
+  .shell .vista {
+    grid-template-columns: auto 1fr;
+    padding: calc(env(safe-area-inset-top) + 16px) 88px 15px 0;
+  }
+  .vista .club-miso {
+    gap: 5px;
+  }
+  .vista .club-miso .care {
+    padding-right: 0;
+  }
+  .vista .club-miso .care:has(span) {
+    min-width: 86px;
+  }
+  .vista .miso-seal,
+  .vista .miso-seal .orbit-cat {
+    width: 45px;
+    height: 44px;
+  }
+  .shell .mini-forecast {
+    padding-top: 3px;
+  }
+  .mini-forecast .mini-forecast-plot {
+    height: clamp(92px, 13svh, 129px);
+    margin-top: 6px;
+  }
+  .day-progress .instruments {
+    padding-block: 16px;
+  }
+  .shell .daily-log {
+    gap: 14px;
+  }
+  .shell .shelf-menu {
+    margin-top: 2px;
+  }
+  .shell .daily-log .cup-plan {
+    padding: 12px;
+  }
+  .shell .shelf-menu button {
+    min-height: 62px;
+  }
+  .forecast-art {
+    width: 115px;
+    height: 98px;
+  }
+  .shell main:not(:has(.vista)) {
+    margin-top: 17px;
+  }
+  .shell .day-progress .instruments a > span svg {
+    display: block;
+    width: 15px;
+    height: 15px;
+  }
+  .shell .day-progress .instruments a > span svg:last-child {
+    display: none;
+  }
+}
+@media (max-width: 410px) {
+  .vista .club-miso .care {
+    font-size: 12px;
+    padding-right: 0;
+  }
+  .vista .club-miso .care span {
+    font-size: 11px;
+  }
+  .shell .shelf-menu button {
+    padding-right: 15px;
+    grid-template-columns: 32px 1fr;
+    gap: 0 6px;
+  }
+  .shell .shelf-menu .cup-icon {
+    width: 31px;
+    height: 31px;
+  }
+}
+@media (max-width: 375px) {
+  body {
+    padding-inline: max(15px, env(safe-area-inset-left), env(safe-area-inset-right));
+  }
+  .vista .club-miso {
+    gap: 4px;
+  }
+  .vista .miso-seal,
+  .vista .miso-seal .orbit-cat {
+    width: 42px;
+    height: 44px;
+  }
+  .vista .club-miso .care b {
+    font-size: 11px;
+    line-height: 1.2;
+  }
+  .vista .club-miso .care:has(span) {
+    min-width: 70px;
+  }
+  .shell .vista h1 {
+    font-size: 36px;
+  }
+  .shell .vista {
+    padding-right: 81px;
+  }
+  .shell:has(.vista) .mast :is(button, a):not(.brand) {
+    width: 42px;
+  }
+  .mini-forecast :is(.mini-forecast-example, .forecast-serving, p) {
+    max-width: 139px;
+    font-size: 11px;
+    gap: 4px;
+  }
+  .mini-forecast .mini-forecast-readout {
+    font-size: 12px;
+    gap: 0 5px;
+  }
+  .mini-forecast .mini-forecast-axis {
+    font-size: 10px;
+  }
+  .shell .mini-forecast h2 {
+    font-size: 14px;
+  }
+  .forecast-art {
+    width: 95px;
+    height: 94px;
+  }
+  .day-progress .instruments a {
+    padding-left: 9%;
+  }
+  .day-progress .instruments strong {
+    font-size: 29px;
+  }
+  .day-progress .instruments a span {
+    font-size: 11px;
+  }
+  .day-progress .instruments em {
+    font-size: 10.5px;
+  }
+  .shell .day-progress .instruments a > span svg {
+    display: none;
+  }
+  .shell .shelf-menu button .shelf-label {
+    font-size: 13px;
+  }
+  .shell .vista {
+    column-gap: 5px;
+  }
+}
+@media (max-height: 775px) and (max-width: 480px) {
+  .shell .mini-forecast .mini-forecast-plot {
+    height: 85px;
+  }
+  .mini-forecast .mini-forecast-note {
+    padding-block: 2px 10px;
+  }
+  .shell .daily-log {
+    gap: 8px;
+  }
+  .day-progress .instruments {
+    padding-block: 12px;
+  }
+  .forecast-art {
+    height: 82px;
+  }
+  .shell .vista {
+    padding-block: calc(env(safe-area-inset-top) + 12px) 10px;
+  }
+}
+@media (max-width: 338px) {
+  .vista .club-miso .care span {
+    font-size: 10.5px;
+    gap: 3px;
+  }
+  .vista .club-miso .care:has(span) {
+    min-width: 63px;
+  }
+  .shell .vista h1 {
+    font-size: 33px;
+  }
+  .forecast-art {
+    width: 85px;
+  }
+  .mini-forecast .mini-forecast-readout b {
+    font-size: 49px;
+  }
+}
+@media (min-width: 960px) {
+  body .shell {
+    max-width: 1120px;
+  }
+  .shell .mast {
+    border-bottom: 1px solid var(--line);
+  }
+  .shell .mast .brand span {
+    font-size: 30px;
+  }
+  .shell .dock .add-round {
+    border-radius: 48px;
+  }
+  .shell .dock nav a {
+    font-weight: 490;
+  }
+  .shell .vista {
+    padding: 0;
+    margin: 34px 0 26px;
+  }
+  .shell .vista h1 {
+    font-size: 54px;
+  }
+  .shell .vista .greeting {
+    font-size: 15px;
+  }
+  .vista .miso-seal,
+  .vista .miso-seal .orbit-cat {
+    height: 61px;
+    width: 66px;
+  }
+  .vista .club-miso .care b {
+    font-size: 16px;
+  }
+  .vista .club-miso .care span {
+    font-size: 14px;
+  }
+  .vista .club-miso .care {
+    padding-right: 25px;
+  }
+  .shell .briefing {
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+    gap: 6%;
+  }
+  .shell .mini-forecast {
+    padding-top: 15px;
+  }
+  .shell .mini-forecast h2 {
+    font-size: 21px;
+  }
+  .forecast-art {
+    height: 144px;
+    width: 157px;
+  }
+  .mini-forecast .mini-forecast-readout b {
+    font-size: 82px;
+  }
+  .mini-forecast .mini-forecast-plot {
+    height: 174px;
+  }
+  .mini-forecast .mini-forecast-axis,
+  .mini-forecast .mini-forecast-example,
+  .mini-forecast .mini-forecast-readout,
+  .mini-forecast .mini-forecast-note {
+    font-size: 14px;
+  }
+  .mini-forecast :is(.mini-forecast-example, p) {
+    max-width: 215px;
+  }
+  .day-progress .instruments {
+    padding-top: 24px;
+  }
+  .day-progress .instruments strong {
+    font-size: 40px;
+  }
+  .day-progress .instruments a span {
+    font-size: 15px;
+  }
+  .day-progress .instruments em {
+    font-size: 14px;
+  }
+  .shell .daily-log .cup-plan {
+    min-height: 84px;
+    padding: 18px;
+  }
+  .shell .daily-log {
+    gap: 22px;
+  }
+  .shell .shelf-menu button {
+    min-height: 78px;
+  }
+}
+@media (hover: hover) {
+  .shell .dock nav a:hover,
+  .shell .mini-forecast > a:hover,
+  .shell .mast :is(button, a):hover {
+    color: var(--glint);
+  }
+  .shell .btn.btn--key:hover,
+  .intro .begin:hover,
+  .shell .dock button.add-round:hover {
+    background: var(--glint);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mini-forecast-example i:before {
+    transition: left 0.17s ease;
+  }
+  .mini-forecast-plot svg {
+    animation: trace-in 0.55s cubic-bezier(0.22, 0.64, 0.28, 1);
+  }
+  .shell main {
+    animation: page-in 0.23s ease-out;
+  }
+  @keyframes page-in {
+    from {
+      transform: translateY(6px);
+    }
+  }
+  @keyframes trace-in {
+    from {
+      clip-path: inset(-10px 100% -10px -10px);
+    }
+    to {
+      clip-path: inset(-10px);
+    }
+  }
+}
+
+/* Blend at the size of the drawing, including when a cup lifts on press.
+   The native sheet has its own background in the browser's top layer. */
+.cup-icon:has(.cup-plate) {
+  filter: none;
+}
+.cup-plate {
+  width: 100%;
+  height: 100%;
+  background: var(--paper) center / contain no-repeat;
+  background-blend-mode: multiply;
+  border-radius: 32%;
+}
+dialog .cup-plate {
+  background-color: transparent;
+  mix-blend-mode: multiply;
+}
+.drink-dialog .drink-dialog__inner > header h2 {
+  font: 510 27px/1.15 var(--serif);
+  letter-spacing: -0.035em;
+}
+.shell .shelf-menu .cup-plate {
+  transform: scale(1.22);
+  transform-origin: 56% 55%;
+}
+.shell .shelf-menu .cup-icon:has(.cup-plate),
+.shell .shelf-menu .shelf-art {
+  overflow: visible;
+}
+.shell .cup-plan .plan-copy b {
+  font: 560 18px/1.14 var(--serif);
+  letter-spacing: -0.02em;
+}
+.shell .cup-plan .plan-copy small {
+  margin-top: 5px;
+}
+.shell .cup-plan .plan-icon {
+  color: var(--ink);
+}
+.shell .welcome-friends,
+.shell .miso-land .scene,
+.shell .tea-scene {
+  mix-blend-mode: multiply;
+}
+.welcome-friends {
+  width: min(55%, 202px);
+  height: min(16svh, 145px);
+  object-fit: contain;
+  margin: 0 auto;
+}
+.shell .scarf-row button span {
+  color: white;
+}
+.shell .circle h3,
+.shell .modal h2 {
+  font-family: var(--serif);
+  font-weight: 510;
+}
+.shell .miso-land {
+  background: var(--surface);
+  border-radius: 0;
+}
+.shell .miso-land .scene {
+  transform: none;
+}
+.shell .book-page {
+  box-shadow: none;
+  background: var(--paper);
+  border-radius: 8px;
+}
+.shell .book-page h3 {
+  font-family: var(--serif);
+}
+.shell .btn,
+.shell .toggle {
+  border-radius: 10px;
+}
+.shell .shelf-head .toggle {
+  border-radius: 48px;
+}
+.shell .dock button.add-round {
+  background: var(--ink);
+  color: var(--paper);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .forecast-art img {
+    transition: transform 0.2s ease;
+  }
+  .forecast-art:active img {
+    transform: translateY(2px) scale(0.95);
+  }
+  .shelf-menu .cup-plate {
+    transition: transform 0.18s ease;
+  }
+  .shell .shelf-menu button:active .cup-plate {
+    transform: translateY(-2px) rotate(-6deg) scale(1.28);
+  }
+}
+
+.shell .visitor > svg,
+.shell .orbit-cat {
+  mix-blend-mode: multiply;
+}
+.shell .miso-seal {
+  border-radius: 0;
+  background: var(--paper) url(../art/paper.svg);
+}
+.shell .mini-forecast,
+.shell .forecast-art {
+  background: var(--paper) url(../art/paper.svg);
+}
+.shell .tea-scene {
+  background: var(--surface);
+}
+.shell .miso-land .pet-miso {
+  inset: 8% 27% 6% 25%;
+}
+.shell .miso-land .pet-heart {
+  transform-origin: 304px 32px;
+}
