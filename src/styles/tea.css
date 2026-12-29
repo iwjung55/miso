@@ -1,0 +1,177 @@
+.for-tea {
+  position: absolute;
+  top: 18px;
+  right: 15px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  min-height: 40px;
+  min-width: 40px;
+  justify-content: center;
+  font-weight: 570;
+}
+.for-tea:hover {
+  text-decoration: underline;
+}
+.tea,
+.tea form {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.tea input:not([type='checkbox']) {
+  margin-top: 5px;
+  display: block;
+  width: 100%;
+}
+.tea h3 {
+  font: 460 1.65rem/1.05 var(--display);
+  text-align: center;
+  letter-spacing: -0.035em;
+}
+.tea .scarf-row {
+  margin: 0;
+}
+.tea .wifi,
+.book-invites,
+.invite-actions,
+.nameplates,
+.gestures {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.tea .wifi input {
+  width: 18px;
+  height: 18px;
+}
+.book-invites .btn,
+.invite-actions .btn {
+  flex: 1;
+  padding: 10px 8px;
+  font-size: 0.87rem;
+}
+.tea-scene {
+  width: 100%;
+  border-radius: 13px;
+  display: block;
+}
+.end-tea {
+  justify-self: center;
+  color: var(--muted);
+}
+.nameplates span {
+  flex: 1;
+  text-align: center;
+  font-size: 0.84rem;
+  overflow-wrap: anywhere;
+  font-weight: 560;
+}
+.together h3 {
+  margin: 26px 0 5px;
+}
+.together p {
+  text-align: center;
+}
+.gestures {
+  margin-top: 18px;
+}
+.gestures button {
+  background: var(--soft);
+  color: var(--accent);
+  padding: 13px 3px;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  border-radius: 12px;
+  font-weight: 590;
+}
+.gestures button:hover {
+  background: color-mix(in srgb, var(--accent) 12%, var(--soft));
+}
+@media (max-width: 1100px) {
+  .for-tea span {
+    display: none;
+  }
+}
+@media (max-width: 440px) {
+  .book-invites .btn {
+    font-size: 0.8rem;
+    gap: 4px;
+  }
+}
+@media (max-width: 380px) {
+  .book-invites .btn svg {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tea-arrive {
+    animation: sit 0.68s var(--ease);
+  }
+  .tea-vapor {
+    animation: steam 4s ease-in-out infinite;
+  }
+  .clink {
+    animation: toast-cup 2.3s ease-in-out;
+  }
+  .tea-heart {
+    animation: little-heart 3.7s ease-in-out both;
+    transform-origin: 34px 45px;
+  }
+  .pass-cookie {
+    animation: offer 4s var(--ease) both;
+  }
+  .for-tea:hover svg {
+    transform: rotate(-8deg);
+  }
+}
+@keyframes sit {
+  from {
+    translate: -15px 22px;
+    opacity: 0;
+  }
+}
+@keyframes toast-cup {
+  25%,
+  65% {
+    transform: translate(29px, -23px) rotate(-3deg);
+  }
+}
+@keyframes little-heart {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(26px) scale(0.45);
+  }
+  15%,
+  65% {
+    opacity: 1;
+    transform: translateY(-6px);
+  }
+  100% {
+    transform: translateY(-20px);
+  }
+}
+@keyframes offer {
+  0% {
+    opacity: 0;
+    transform: translate(-7px, -9px);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(2px, 29px);
+  }
+  50%,
+  83% {
+    opacity: 1;
+    transform: translate(139px, 25px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(140px, 8px);
+  }
+}

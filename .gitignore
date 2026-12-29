@@ -1,0 +1,19 @@
+node_modules
+dist
+*.local
+.DS_Store
+
+playwright-report
+test-results
+.daymark/
+
+# Local credentials, health sessions and developer state
+.env
+.env.*
+*.db
+*.db-*
+*.sqlite*
+*.p12
+*.mobileprovision
+xcuserdata/
+DerivedData/

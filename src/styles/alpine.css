@@ -1,0 +1,1236 @@
+/* Daymark / Alpine */
+:root {
+  color-scheme: dark;
+  --paper: #090e15;
+  --surface: #131c28;
+  --ink: #f6f9ff;
+  --muted: #abbace;
+  --line: #283546;
+  --accent: #87d7ff;
+  --key: #245679;
+  --soft: #1e2d40;
+  --sun: var(--accent);
+  --pen-caffeine: #80d6ff;
+  --scenario: #c4adff;
+  --warn: #ff9fb3;
+  --night: #1c2d43;
+  --sky: #203145;
+  --display: 'DM Sans Variable', -apple-system, system-ui, sans-serif;
+  --plate: linear-gradient(125deg, #19263590, #131c2890), var(--surface);
+}
+html {
+  overflow-x: clip;
+}
+body .shell {
+  max-width: 738px;
+}
+.shell main {
+  min-width: 0;
+}
+.shell .mast {
+  gap: 5px;
+  padding-top: calc(10px + env(safe-area-inset-top));
+}
+.shell .mast .brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: -1.1px;
+  font-size: 22px;
+  font-weight: 740;
+}
+.mast .brand svg {
+  color: var(--accent);
+  width: 30px;
+}
+.mast .brand:after {
+  display: none;
+}
+.shell .mast :is(a, button):not(.brand) {
+  background: #0b152164;
+  color: #e8f1ff;
+  backdrop-filter: blur(10px);
+  border: 1px solid #c2dfff1f;
+}
+.shell .dock .add-round,
+.meet .enter-day {
+  background: var(--accent);
+  color: #071826;
+  box-shadow: 0 3px 24px #78c7ff22;
+}
+.add-round span {
+  display: none;
+}
+.shell .dock nav {
+  background: #131d2cef;
+  border: 1px solid #c5dbff25;
+  box-shadow: 0 8px 40px #0004;
+}
+.shell .dock nav [aria-current] {
+  color: var(--accent);
+  background: #22354a;
+}
+.shell .dock nav svg {
+  width: 22px;
+  height: 22px;
+}
+.shell:has(.vista) {
+  --peaks: url('../assets/summit.webp');
+}
+.shell:has(.vista[data-night='false']) {
+  --peaks: url('../assets/sunrise.webp');
+}
+body .shell:has(.vista)::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto auto 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  height: calc(275px + env(safe-area-inset-top));
+  border-radius: 0;
+  background:
+    linear-gradient(#050e1cc9, transparent 38%, #090e1536 48%, var(--paper) 99%),
+    linear-gradient(90deg, #061121bb, transparent 85%),
+    var(--peaks) 81% center / cover;
+}
+.shell .vista {
+  position: relative;
+  height: auto;
+  overflow: visible;
+  margin: 0;
+  padding: 27px 0 14px;
+  isolation: auto;
+  border-radius: 0;
+}
+.vista .greeting {
+  color: #d4e4fb;
+  font-size: 12px;
+  font-weight: 550;
+  letter-spacing: 0.01em;
+}
+.shell .vista h1 {
+  font: 600 clamp(23px, 6.6vw, 37px)/1.1 var(--display);
+  letter-spacing: -0.052em;
+  margin: 5px 0 0;
+}
+.vista .outlook {
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: 50%;
+  height: 136px;
+  pointer-events: none;
+}
+.vista .outlook .scene {
+  position: absolute;
+  pointer-events: none;
+  width: 216px;
+  right: -16px;
+  bottom: 20px;
+  z-index: 0;
+  background: none;
+  filter: drop-shadow(0 -1px 0 #abdcffb8) drop-shadow(0 6px 6px #02061755);
+}
+.shell .outlook .care {
+  pointer-events: auto;
+  position: absolute;
+  top: calc(100% - 20px);
+  right: 0;
+  z-index: 3;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 13px;
+  color: var(--muted);
+  width: max-content;
+  max-width: calc(100vw - 36px);
+}
+.shell .outlook .care[open] {
+  width: min(348px, calc(100vw - 36px));
+  padding: 0 16px 18px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: #142131;
+  box-shadow: 0 16px 40px #030919c7;
+}
+.shell .outlook .care summary {
+  color: #dae7f6;
+  min-height: 40px;
+  padding: 0 6px;
+  gap: 6px;
+  font-size: 12px;
+  letter-spacing: -0.01em;
+}
+.shell .outlook .care summary span {
+  color: white;
+}
+.outlook .care summary svg {
+  color: var(--accent);
+}
+.outlook .care[open] p {
+  font-size: 14px;
+  line-height: 1.55;
+  margin-bottom: 10px;
+}
+.instruments {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 86px -7px 0;
+  gap: 2px;
+}
+.vista .instruments .dial {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  position: relative;
+  inset: auto;
+  gap: 0;
+  color: var(--ink);
+  background: none;
+  box-shadow: none;
+  text-align: center;
+  text-decoration: none;
+  margin: 0;
+  padding: 0;
+  width: auto;
+  min-width: 0;
+  font-weight: 500;
+  line-height: 1.3;
+  --tone: var(--accent);
+}
+.vista .instruments .rest-badge {
+  --tone: var(--scenario);
+}
+.vista .instruments .sleep-line {
+  --tone: #96aaff;
+}
+.vista .instruments .dial[data-over='true'] {
+  --tone: var(--warn);
+}
+.dial-face {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  width: min(92%, 116px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  gap: 2px;
+  background: radial-gradient(circle, #10233880 35%, #0c1e3299 58%, transparent 62%);
+}
+.dial .dial-face > svg:first-child {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--tone);
+  fill: none;
+  transition: filter 0.25s;
+}
+.dial .dial-face .lucide {
+  color: var(--tone);
+  width: 19%;
+  height: 19%;
+  margin-top: 4%;
+}
+.dial .dial-face strong {
+  font-size: clamp(21px, 6.3vw, 30px);
+  font-weight: 630;
+  letter-spacing: -0.05em;
+  line-height: 1.2;
+}
+.dial .dial-face strong small {
+  font-size: 0.48em;
+  color: #c7d2e5;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+}
+.dial-name {
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  font-weight: 650;
+  margin: 9px 0 4px;
+}
+.dial-detail {
+  color: var(--muted);
+  font-size: 12px;
+  text-wrap: balance;
+}
+.dial-progress {
+  transition: stroke-dasharray 0.65s ease-out;
+}
+.rest-badge .dial-detail {
+  color: var(--scenario);
+}
+.briefing,
+.daily-log {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  align-items: start;
+}
+.briefing {
+  margin-top: 12px;
+}
+.shell .daily-log .rest-morning {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+.shell .daily-log .rest-morning p {
+  font-size: 16px;
+  color: var(--ink);
+  font-weight: 610;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.shell .rest-morning .rest-answers {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 6px;
+  max-width: 370px;
+  margin: 0;
+}
+.shell .rest-morning .rest-answers .btn {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--ink);
+  font-size: 14px;
+  padding-inline: 9px;
+  min-height: 42px;
+  flex: 1;
+  white-space: nowrap;
+}
+.shell .rest-morning .rest-answers .btn[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--paper);
+}
+.shell .daily-log .cup-plan {
+  margin: 0;
+  border-radius: 17px;
+  background: linear-gradient(105deg, #17283c, #111d2b);
+  border-color: #2b425a;
+  padding: 15px;
+}
+.shell .daily-log .shelf {
+  padding: 0;
+  margin: 0;
+}
+.shell .shelf-head {
+  margin: 0;
+  padding: 0;
+  gap: 4px;
+}
+.shell .toggle {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 3px;
+  border-radius: 30px;
+}
+.shell .toggle button {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1;
+  padding: 0 15px;
+  min-height: 36px;
+}
+.shell .toggle button[aria-pressed='true'] {
+  background: #2a3b50;
+  color: var(--ink);
+  box-shadow: none;
+}
+.shell .shelf-menu {
+  margin-top: 13px;
+  gap: 9px;
+  padding-block: 2px;
+}
+.shell .shelf-menu button {
+  padding: 12px 4px;
+  flex: 1 0 96px;
+  background: linear-gradient(155deg, #192432, #101823);
+  border: 1px solid #243042;
+  border-radius: 16px;
+}
+.shell .shelf-menu button small {
+  font-size: 12px;
+  color: var(--muted);
+  padding-top: 3px;
+}
+.shell .shelf-menu .shelf-label {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+.shell .shelf-menu .shelf-plus {
+  width: 21px;
+  height: 21px;
+  border: 0;
+  background: #25394f;
+  color: var(--accent);
+  top: -5px;
+  right: 1px;
+}
+.shell .shelf-menu .cup-icon {
+  filter: drop-shadow(0 3px 5px #0005);
+}
+.mini-forecast,
+.meet {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: linear-gradient(145deg, #142131, #101722 85%);
+  padding: 20px;
+}
+.mini-forecast {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+}
+.mini-forecast > a {
+  color: var(--ink);
+  text-decoration: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.mini-forecast > a svg {
+  color: var(--accent);
+}
+.shell main :is(.mini-forecast, .meet) h2 {
+  font: 640 20px/1.15 var(--display);
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+.mini-forecast p,
+.mini-forecast-example {
+  color: var(--muted);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  align-self: flex-start;
+}
+.mini-forecast-example i {
+  width: 25px;
+  height: 15px;
+  background: var(--line);
+  border-radius: 10px;
+  position: relative;
+}
+.mini-forecast-example i::before {
+  content: '';
+  background: var(--muted);
+  width: 11px;
+  height: 11px;
+  position: absolute;
+  border-radius: 100%;
+  top: 2px;
+  left: 2px;
+}
+.mini-forecast-example[aria-pressed='true'] i {
+  background: #2c5571;
+}
+.mini-forecast-example[aria-pressed='true'] i::before {
+  background: var(--accent);
+  left: 12px;
+}
+.mini-forecast-readout,
+.mini-forecast-note {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.mini-forecast-readout b {
+  color: var(--ink);
+  font-size: 32px;
+  letter-spacing: -0.05em;
+  font-weight: 600;
+}
+.mini-forecast-readout b small {
+  font-size: 0.56em;
+  letter-spacing: -0.025em;
+}
+.mini-forecast-plot {
+  height: 110px;
+  position: relative;
+  flex: 1;
+  min-height: 100px;
+  max-height: 310px;
+  color: var(--accent);
+  margin: 6px 3px;
+}
+.mini-forecast-plot svg,
+.mini-forecast-plot input {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.mini-forecast-plot path {
+  vector-effect: non-scaling-stroke;
+}
+.mini-forecast-plot input {
+  opacity: 0;
+  margin: 0;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.mini-forecast-plot:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.mini-forecast-plot i {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 11px;
+  height: 11px;
+  background: #e3f8ff;
+  border-radius: 100%;
+  box-shadow:
+    0 0 0 5px #8cc8ff36,
+    0 0 16px var(--accent);
+}
+.mini-forecast-axis {
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+.mini-forecast-note {
+  border-top: 1px solid var(--line);
+  margin-top: auto;
+  justify-content: space-between;
+  padding-top: 12px;
+  font-size: 13px;
+}
+.mini-forecast-axis {
+  margin-bottom: 14px;
+}
+.mini-forecast-note b {
+  color: var(--scenario);
+}
+.meet {
+  padding: 18px;
+}
+.meet-copy p {
+  max-width: 50ch;
+  font-size: 14px;
+  color: #c1cede;
+  margin: 7px 0;
+}
+.meet .scarf-row {
+  display: flex;
+  align-items: center;
+  width: auto;
+  gap: 1px;
+  margin: 8px 0 12px;
+  justify-content: flex-start;
+}
+.meet .scarf-row > span {
+  font-size: 14px;
+  margin-right: 12px;
+  color: var(--ink);
+  font-weight: 580;
+}
+.start-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.start-actions button {
+  width: auto;
+  flex: 1;
+  min-height: 46px;
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  align-items: center;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  margin: 0;
+  padding: 6px 8px;
+  font-size: 14px;
+  border-radius: 32px;
+}
+.meet .plus-one {
+  color: var(--accent);
+  background: var(--soft);
+  border: 0;
+}
+.meet .plus-one span {
+  display: none;
+}
+.meet .plus-one[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.meet .fine {
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.shell .intention {
+  padding: 17px 0;
+  margin: 22px 0 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+}
+.shell footer {
+  border-color: var(--line);
+}
+.shell main:not(:has(.vista)) {
+  max-width: 742px;
+  margin: 20px auto;
+}
+.shell main:not(:has(.vista)) h1 {
+  font: 620 38px/1.1 var(--display);
+  letter-spacing: -0.05em;
+}
+.shell .btn.btn--key {
+  background: var(--accent);
+  color: #091c2b;
+}
+.shell button,
+.shell .dial,
+.shell .mast a {
+  transition:
+    transform 0.18s ease-out,
+    background-color 0.18s,
+    border-color 0.18s,
+    color 0.18s,
+    filter 0.18s;
+}
+@media (hover: hover) {
+  .shell :is(.shelf-menu button, .cup-plan, .rest-answers button):hover {
+    border-color: #75b5df;
+  }
+  .shell .shelf-menu button:hover .cup-icon {
+    transform: translateY(-3px) rotate(-3deg);
+  }
+  .shell :is(.mast a, button, .dial, .mini-forecast a):hover {
+    filter: brightness(1.12);
+  }
+  .dial:hover .dial-face > svg:first-child {
+    filter: drop-shadow(0 0 5px color-mix(in srgb, var(--tone) 40%, transparent));
+  }
+}
+.shell :is(button:not(:disabled), .dial):active {
+  transform: scale(0.965);
+}
+@media (max-width: 569px) {
+  .shell .mast a[href='#/friends'] {
+    width: 44px;
+    justify-content: center;
+    padding: 0;
+  }
+  .mast a[href='#/friends'] span {
+    display: none;
+  }
+
+  .shell .outlook .care:not([open]) {
+    right: auto;
+    left: calc(-100% - 5px);
+    top: 62%;
+    transform: none;
+  }
+  .outlook .care:not([open]) summary {
+    font-size: 11px;
+  }
+  .vista .outlook .scene {
+    right: -15px;
+    width: 197px;
+    bottom: 0;
+  }
+  .start-actions button {
+    font-size: 13px;
+  }
+  .start-actions .plus-one svg {
+    display: none;
+  }
+  .meet .scarf-row > span {
+    margin-right: auto;
+  }
+}
+@media (max-width: 370px) {
+  .shell .mast {
+    gap: 1px;
+  }
+  .shell .mast .brand {
+    font-size: 19px;
+    gap: 4px;
+  }
+  .vista .outlook .scene {
+    width: 164px;
+    right: -14px;
+    bottom: 7px;
+  }
+  .shell .outlook .care summary {
+    gap: 3px;
+    font-size: 11px;
+  }
+  .dial-name {
+    font-size: 12px;
+  }
+  .dial-detail {
+    font-size: 11px;
+  }
+  .shell .toggle button {
+    padding: 0 10px;
+  }
+  .shell .shelf-head .text-btn {
+    padding: 2px;
+  }
+  .meet .scarf-row {
+    flex-wrap: wrap;
+  }
+  .meet .scarf-row > span {
+    margin-right: auto;
+  }
+}
+@media (min-width: 570px) {
+  .shell .vista {
+    padding-top: 45px;
+  }
+  .instruments {
+    margin-top: 100px;
+    max-width: 480px;
+  }
+  .vista .outlook .scene {
+    width: 270px;
+    right: -16px;
+    bottom: 0;
+  }
+  .vista .outlook {
+    height: 170px;
+  }
+  body .shell:has(.vista)::before {
+    height: 345px;
+    background-position:
+      0 0,
+      0 0,
+      70% center;
+  }
+}
+@media (min-width: 960px) {
+  body .shell {
+    max-width: min(1160px, 90vw);
+    padding-bottom: 20px;
+  }
+  .shell .mast {
+    height: 88px;
+    padding: 0 165px 0 0;
+    gap: 10px;
+  }
+  .shell .mast .brand {
+    font-size: 25px;
+    gap: 10px;
+  }
+  .mast .brand svg {
+    width: 35px;
+  }
+  .shell .dock {
+    position: absolute;
+    inset: 0;
+    transform: none;
+    width: 100%;
+    height: 88px;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .shell .dock::before {
+    display: none;
+  }
+  .shell .dock nav {
+    flex: none;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    border: 0;
+    padding: 0;
+    gap: 26px;
+    margin-left: 20%;
+    pointer-events: auto;
+  }
+  .shell .dock nav > * {
+    flex-direction: row;
+    flex: none;
+    font-size: 15px;
+    gap: 7px;
+    color: #cddeed;
+    font-weight: 540;
+    border-radius: 0;
+    height: 48px;
+  }
+  .shell .dock nav svg {
+    width: 18px;
+    height: 18px;
+  }
+  .shell .dock nav [aria-current] {
+    background: none;
+    box-shadow: 0 2px var(--accent);
+  }
+  .shell .dock .add-round {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 146px;
+    height: 46px;
+    pointer-events: auto;
+    font-weight: 670;
+    font-size: 15px;
+  }
+  .add-round span {
+    display: inline;
+  }
+  body .shell:has(.vista)::before {
+    height: 500px;
+    background:
+      linear-gradient(#050f1fc4, transparent 36%, transparent 55%, var(--paper) 100%),
+      linear-gradient(90deg, #07101eb8, #07101e80 40%, transparent 66%),
+      var(--peaks) center 28% / 100% 100%;
+  }
+  .shell .vista {
+    padding: 45px 0 38px;
+  }
+  .vista .greeting {
+    font-size: 14px;
+    letter-spacing: 0.005em;
+  }
+  .shell .vista h1 {
+    font-size: 48px;
+    margin: 6px 0 32px;
+  }
+  .instruments {
+    margin: 0 0 0 -12px;
+    max-width: 534px;
+    gap: 28px;
+  }
+  .dial-face {
+    width: 137px;
+    gap: 3px;
+  }
+  .dial .dial-face strong {
+    font-size: 35px;
+  }
+  .dial-name {
+    font-size: 16px;
+    margin-top: 12px;
+  }
+  .dial-detail {
+    font-size: 14px;
+  }
+  .vista .outlook {
+    width: 40%;
+    height: auto;
+    inset: 0 0 0 auto;
+  }
+  .vista .outlook .scene {
+    width: 356px;
+    right: 0;
+    bottom: 88px;
+  }
+  .shell .outlook .care {
+    right: 30px;
+    top: calc(100% - 80px);
+  }
+  .shell .outlook .care summary {
+    font-size: 14px;
+    gap: 12px;
+    background: #07111f96;
+    border-radius: 24px;
+    padding: 0 16px;
+    backdrop-filter: blur(14px);
+    border: 1px solid #bed5f52e;
+  }
+  .shell .outlook .care[open] summary {
+    border: 0;
+    background: none;
+    padding: 0;
+  }
+  .briefing {
+    grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
+    gap: clamp(28px, 4vw, 64px);
+    margin: 0;
+  }
+  .daily-log {
+    gap: 22px;
+  }
+  .shell .daily-log .cup-plan {
+    padding: 18px 20px;
+  }
+  .shell .daily-log .cup-plan b {
+    font-size: 18px;
+  }
+  .shell .daily-log .cup-plan small {
+    font-size: 14px;
+  }
+  .shell .shelf-menu {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    margin: 15px 0 0;
+    padding: 0;
+    gap: 10px;
+  }
+  .shell .shelf-menu button {
+    min-width: 0;
+    padding: 16px 4px;
+    overflow: hidden;
+  }
+  .shell .shelf-menu .shelf-label {
+    font-size: 14px;
+  }
+  .shell .shelf-menu .shelf-plus {
+    right: 0;
+  }
+  .shell .toggle button {
+    font-size: 14px;
+    min-height: 38px;
+    padding-inline: 21px;
+  }
+  .shell .rest-morning .rest-answers {
+    max-width: 350px;
+  }
+  .shell .intention {
+    margin-top: 30px;
+  }
+  .mini-forecast {
+    padding: 25px 26px;
+  }
+  .meet {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 234px;
+    gap: 16px 25px;
+    padding: 22px 24px;
+  }
+  .meet .meet-copy p,
+  .meet .scarf-row,
+  .meet .fine {
+    margin-bottom: 0;
+  }
+  .meet .scarf-row {
+    margin-top: 0;
+    align-self: start;
+    flex-wrap: wrap;
+    width: 234px;
+  }
+  .meet .scarf-row > span {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+  .meet .fine {
+    margin: 0;
+    align-self: center;
+  }
+  .shell .snackbar {
+    bottom: 24px;
+  }
+}
+@media (min-width: 960px) and (max-width: 1150px) {
+  .shell .dock nav {
+    gap: 16px;
+    margin-left: 19%;
+  }
+  .shell .dock nav > * {
+    font-size: 14px;
+  }
+  .shell .mast {
+    padding-right: 144px;
+    gap: 4px;
+  }
+  .shell .dock .add-round {
+    width: 130px;
+  }
+  .shell .shelf-menu {
+    gap: 5px;
+  }
+  .shell .shelf-menu .shelf-label {
+    font-size: 12px;
+  }
+  .meet {
+    display: block;
+  }
+  .meet .scarf-row {
+    width: auto;
+    margin: 8px 0;
+  }
+  .meet .scarf-row > span {
+    width: auto;
+    margin: 0 14px 0 0;
+  }
+  .meet .fine {
+    margin-top: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+.daily-log,
+.briefing {
+  grid-auto-columns: minmax(0, 1fr);
+}
+.daily-log > * {
+  min-width: 0;
+}
+.daily-log .shelf {
+  border: 0;
+}
+@media (max-width: 959px) {
+  .briefing,
+  .daily-log {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .daily-log .shelf {
+    width: 100%;
+  }
+  .shell .rest-morning .rest-answers {
+    min-width: min(320px, 100%);
+    max-width: 360px;
+  }
+  .shell .rest-morning .rest-answers .btn {
+    font-size: 13px;
+    padding-inline: 6px;
+    gap: 4px;
+  }
+}
+@media (max-width: 370px) {
+  .shell .rest-morning .rest-answers .btn {
+    gap: 2px;
+    font-size: 12px;
+    padding-inline: 2px;
+  }
+  .shell .rest-morning .rest-answers .btn svg {
+    width: 18px;
+  }
+  .shell .rest-morning .rest-answers {
+    gap: 4px;
+  }
+}
+.mini-forecast .forecast-serving {
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+.vista .pet-miso,
+.vista .miso-mug {
+  pointer-events: auto;
+}
+.shell .vista .outlook .care:not([open]) summary span {
+  margin-right: 0;
+}
+@media (min-width: 431px) and (max-width: 569px) {
+  .shell .outlook .care:not([open]) {
+    top: 67%;
+  }
+  .vista .outlook .scene {
+    width: 226px;
+  }
+}
+@media (min-width: 570px) and (max-width: 959px) {
+  .shell .outlook .care {
+    top: 90%;
+  }
+  .instruments {
+    margin-top: 128px;
+  }
+}
+@media (max-width: 370px) {
+  .meet {
+    padding: 14px;
+  }
+  .meet .scarf-row button {
+    width: 38px;
+  }
+}
+.mini-forecast-readout {
+  align-items: center;
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+.mini-forecast-readout button {
+  width: 40px;
+  height: 40px;
+  margin-left: auto;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  background: var(--soft);
+}
+.mini-forecast-note {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.mini-forecast-note span::before {
+  content: '';
+  display: inline-block;
+  width: 16px;
+  margin-right: 6px;
+  vertical-align: middle;
+  border-bottom: 2px dashed var(--scenario);
+}
+.forecast-baseline {
+  font-size: 12px;
+  margin-bottom: 12px;
+  color: var(--muted);
+}
+@media (max-width: 370px) {
+  .mini-forecast {
+    padding: 16px;
+  }
+  .mini-forecast-readout {
+    gap: 7px;
+    font-size: 13px;
+  }
+  .mini-forecast-readout b {
+    font-size: 27px;
+  }
+}
+.shell .atlas .curve {
+  display: block;
+  min-width: 0;
+}
+.shell .atlas .study {
+  min-width: 0;
+}
+.shell .atlas .study,
+.shell .atlas .curve,
+.shell main :is(.rest-patterns, .week, .history, .cal-section, .recap, .study) {
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.shell .atlas .plot-tools {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.shell .atlas .plot-tools .text-btn {
+  min-height: 44px;
+}
+.shell .atlas .readings strong {
+  letter-spacing: -0.05em;
+  font-weight: 580;
+}
+@media (min-width: 960px) {
+  .shell main:has(.atlas) {
+    max-width: none;
+  }
+  .shell .atlas {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(355px, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+  .shell .atlas h1 {
+    grid-column: 1 / -1;
+    margin: 15px 0 5px;
+  }
+  .shell .atlas :is(.curve, .study) {
+    margin: 0;
+    padding: clamp(18px, 2vw, 28px);
+  }
+  .shell .atlas .readings strong {
+    font-size: 44px;
+  }
+  .shell .atlas .log-count {
+    margin-top: 6px;
+  }
+  .shell main .atlas h2 {
+    font-size: 22px;
+    font-weight: 620;
+    letter-spacing: -0.035em;
+  }
+  .shell .atlas .study .toggle button {
+    padding-inline: 8px;
+  }
+  .shell .mast :is(a, button):not(.brand):hover {
+    background: #233750;
+  }
+  .shell .dial .dial-face {
+    background: radial-gradient(circle, #122337eb 33%, #0c1d31ce 59%, transparent 64%);
+  }
+}
+@media (min-width: 960px) and (max-width: 1260px) {
+  .meet .plus-one svg {
+    display: none;
+  }
+}
+@media (min-width: 570px) and (max-width: 959px) {
+  .instruments {
+    max-width: 100%;
+    margin-inline: 0;
+    gap: 18px;
+  }
+  .shell .outlook .care {
+    top: 100%;
+  }
+  .shell .outlook .care summary {
+    background: #091322a9;
+    border-radius: 20px;
+    padding: 0 14px;
+  }
+  .shell .atlas .curve {
+    margin-top: 20px;
+  }
+}
+@media (max-width: 569px) {
+  .shell .vista {
+    padding-bottom: 10px;
+  }
+  .instruments {
+    margin-top: 80px;
+  }
+  .briefing,
+  .daily-log {
+    gap: 14px;
+  }
+  .shell .daily-log .cup-plan {
+    padding: 13px;
+  }
+  .shell .daily-log .rest-morning p {
+    font-size: 15px;
+  }
+  .shell .shelf-menu {
+    margin-top: 10px;
+  }
+  .shell .shelf-menu button {
+    padding-block: 10px;
+  }
+  .shell .atlas .plot-tools {
+    gap: 4px;
+  }
+}
+@media (min-width: 960px) and (max-width: 1035px) {
+  .shell .mast .brand {
+    font-size: 21px;
+    gap: 6px;
+  }
+  .shell .dock nav {
+    margin-left: 19.3%;
+    gap: 12px;
+  }
+}

@@ -1,0 +1,623 @@
+/* An indigo woodblock and its lower margin. The margin also holds Miso's
+   controls so the drawing, including the sun and the crest, is never obscured. */
+:root {
+  --ink: #122c49;
+  --paper: #faf7ef;
+  --surface: #fffdf8;
+  --plate: var(--surface);
+  --key: #123452;
+  --line: #d9d6cb;
+  --muted: #505e70;
+  --soft: #eeece4;
+  --accent: #254d79;
+  --sun: #ae322a;
+  --seal: #ae322a;
+  --warn: #962628;
+  --sky: #e9eef3;
+  --scenario: #994028;
+  --sans: var(--display);
+}
+body {
+  background-color: var(--paper);
+}
+.shell .mast {
+  gap: 1px;
+}
+.shell .mast a.brand {
+  gap: 8px;
+  margin-left: 0;
+  text-decoration: none;
+}
+.shell .mast .brand span {
+  font: 440 36px/1 var(--serif);
+  letter-spacing: -0.066em;
+  padding-top: 6px;
+}
+.shell .mast .brand .demi-seal {
+  display: block;
+  width: 21px;
+  height: 21px;
+  transform: rotate(-4deg);
+}
+.shell .mast :is(button, a):not(.brand) {
+  color: var(--ink);
+  border-radius: 50%;
+}
+.shell .mast :is(button, a):not(.brand):hover {
+  background: #20334609;
+}
+.shell .mast i,
+.dock nav a i {
+  background: var(--seal);
+}
+.shell main h1 {
+  font-weight: 405;
+  letter-spacing: -0.052em;
+}
+.shell main h2,
+.shell .modal h2 {
+  font-weight: 450;
+  letter-spacing: -0.035em;
+}
+.shell :is(.btn, .toggle) {
+  border-radius: 12px;
+}
+.shell .btn.btn--key {
+  background: var(--key);
+  color: #fffbf3;
+}
+.shell .btn svg {
+  stroke-width: 1.65;
+}
+.shell footer {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.shell .modal,
+.shell .drink-dialog {
+  background-color: var(--surface);
+}
+.shell .modal::backdrop,
+.shell .drink-dialog::backdrop {
+  background: #0a1c32a3;
+  backdrop-filter: blur(4px);
+}
+.shell .modal .modal__head {
+  background: var(--surface);
+}
+.shell .modal .modal__head h2 {
+  font-size: 28px;
+}
+.shell .dock nav a {
+  letter-spacing: -0.015em;
+}
+.shell .dock nav a[aria-current] {
+  color: var(--seal);
+}
+.shell .dock button.add-round {
+  background: var(--seal);
+  color: #fffdf6;
+  box-shadow: none;
+}
+.shell .dock button.add-round:hover {
+  background: #982c24;
+}
+.shell .dock button.add-round svg {
+  stroke-width: 1.65;
+}
+@media (max-width: 959px) {
+  .shell .dock {
+    left: 0;
+    transform: none;
+    width: 100vw;
+    background: #faf8f2;
+    padding-block: 10px calc(9px + env(safe-area-inset-bottom));
+    border-color: #142d451f;
+  }
+  .shell .dock nav {
+    max-width: 580px;
+    grid-template-columns: 1fr 1fr min(18vw, 80px) 1fr 1fr;
+  }
+  .shell .dock nav a {
+    font-size: 11.5px;
+    line-height: 1.15;
+    font-weight: 500;
+    gap: 5px;
+    color: var(--muted);
+    height: 46px;
+  }
+  .shell .dock nav a svg {
+    width: 23px;
+    height: 23px;
+  }
+  .shell .dock nav a[aria-current] svg {
+    stroke-width: 1.95;
+  }
+  .shell .dock button.add-round {
+    height: 46px;
+    width: 46px;
+  }
+  .shell .snackbar {
+    bottom: calc(77px + env(safe-area-inset-bottom));
+  }
+}
+body .shell[data-home='true'] {
+  --edge: clamp(20px, 6vw, 38px);
+  width: 100%;
+  max-width: 680px;
+}
+body:has(.shell[data-home='true']) {
+  padding-inline: 0;
+}
+.shell[data-home='true'] .mast {
+  z-index: 3;
+  position: absolute;
+  inset: 0 0 auto;
+  margin-right: 0;
+  padding: calc(10px + env(safe-area-inset-top)) calc(var(--edge) - 10px) 0 var(--edge);
+  border: none;
+}
+.shell[data-home='true'] main#content {
+  margin: 0;
+  max-width: none;
+  width: 100%;
+}
+.pet-home {
+  display: block;
+  margin: 0;
+  min-width: 0;
+  width: 100%;
+}
+.woodblock {
+  position: relative;
+  isolation: isolate;
+  background-color: #f7e4ca;
+  background-image: url('/shore.webp');
+  background-size: 100% 100%;
+  height: clamp(310px, min(109vw, 56svh), 620px);
+  margin-top: env(safe-area-inset-top);
+}
+
+.woodblock::before,
+.woodblock::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.woodblock::before {
+  background: url('/moonrise.webp') center / 100% 100%;
+  opacity: 0;
+}
+.pet-home[data-moon='true'] .woodblock::before {
+  opacity: 1;
+}
+.woodblock::after {
+  background: url('../art/paper.svg');
+  mix-blend-mode: multiply;
+  opacity: 0.72;
+}
+.change-light {
+  position: absolute;
+  top: 34%;
+  left: 65%;
+  width: 15.4%;
+  height: 15.4%;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.change-light:focus-visible {
+  outline: 2px solid var(--seal);
+  outline-offset: 6px;
+}
+.pet-home[data-moon='true'] .change-light:focus-visible {
+  outline-color: var(--paper);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .woodblock::before {
+    transition: opacity 0.72s ease-in-out;
+  }
+  .shell[data-home='true'] .mast :is(button, a) {
+    transition: color 0.65s ease;
+  }
+}
+.pet-story .visitor {
+  margin: 0 0 18px;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+.pet-story .visitor a {
+  margin-left: auto;
+}
+.pet-story .visitor button {
+  min-height: 44px;
+}
+
+.companion-drawing {
+  width: 100%;
+  display: block;
+  overflow: visible;
+}
+.pet-stage {
+  position: absolute;
+  isolation: isolate;
+  width: min(86%, 43svh);
+  left: 50%;
+  bottom: 2.5%;
+  transform: translateX(-50%);
+}
+.pet-stage .companion-drawing {
+  filter: drop-shadow(0 1px 1px #071a352b);
+}
+.pet-stage :is(.thread, .held-thread, .purr-hearts) {
+  filter: drop-shadow(0 0 0.95px #fff4dc);
+}
+.pet-stage button:focus-visible {
+  outline: 2px solid var(--ink);
+  box-shadow: 0 0 0 4px #fffaf2;
+}
+.pet-home .pet-story {
+  text-align: left;
+  min-width: 0;
+  margin: auto;
+  padding: clamp(19px, 3svh, 32px) var(--edge) 26px;
+}
+.pet-home .pet-story .care {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  width: auto;
+  box-shadow: none;
+  background: none;
+  margin: 0;
+  padding: 0;
+}
+.pet-story .care h1 {
+  font: 420 clamp(43px, 12vw, 56px)/1 var(--serif);
+  letter-spacing: -0.056em;
+  margin: 4px 0 0;
+}
+.pet-story .care .life-meter {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  margin-top: -5px;
+}
+.life-meter svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: #938b83;
+  stroke-width: 2.2px;
+}
+.life-meter svg[data-filled='true'] {
+  fill: var(--seal);
+  stroke: var(--seal);
+}
+.care .read-book {
+  display: flex;
+  gap: 4px;
+  min-height: 44px;
+  margin: -5px 0 0 auto;
+  align-items: center;
+  font: 500 13.5px/1.1 var(--sans);
+  color: var(--accent);
+  white-space: nowrap;
+}
+.care .read-book svg {
+  stroke-width: 1.55;
+}
+.care .read-book button {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  width: 44px;
+  margin-right: -10px;
+  border-radius: 50%;
+}
+.care .read-book button:hover {
+  background: var(--soft);
+}
+.care .read-book span {
+  color: var(--muted);
+}
+
+.pet-story > p {
+  font-size: 15.5px;
+  line-height: 1.45;
+  color: var(--muted);
+  margin: 3px 0 0;
+  font-weight: 430;
+  text-wrap: pretty;
+}
+.pet-buttons {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  margin: 21px 0 0;
+  gap: 12px;
+}
+.shell .pet-buttons .btn {
+  min-height: 52px;
+  font-size: 15px;
+  font-weight: 530;
+  letter-spacing: -0.01em;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 42px;
+  text-decoration: none;
+  line-height: 1.2;
+}
+.shell .pet-buttons .btn:not(.btn--key) {
+  border: 1px solid #1635525e;
+  color: var(--ink);
+  background: none;
+}
+.journal-today,
+.shell[data-home='true'] footer {
+  margin-inline: var(--edge);
+}
+.shell .journal-today .daily-page[data-empty='true'] {
+  padding: 22px 0 10px;
+}
+.shell .journal-today .daily-page[data-empty='true'] .daily-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 4px;
+  align-items: center;
+}
+.shell .journal-today .daily-page[data-empty='true'] .diary-label h2 {
+  font: 440 clamp(23px, 6.5vw, 29px)/1.2 var(--serif);
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+.shell .journal-today .daily-page[data-empty='true'] .diary-label a {
+  font-size: 14px;
+}
+.journal-today .daily-page[data-empty='true'] .cup-actions {
+  display: contents;
+}
+.shell .journal-today .daily-page[data-empty='true'] .cup-actions .btn {
+  border: 0;
+  gap: 5px;
+  border-radius: 30px;
+  background: #e1e8eb;
+  font-weight: 540;
+  font-size: 14px;
+  padding-inline: 16px;
+  color: var(--ink);
+  min-height: 44px;
+}
+.shell .journal-today .daily-page[data-empty='true'] .try-first {
+  font-size: 14px;
+  color: var(--accent);
+  min-height: 44px;
+  grid-column: 1/-1;
+  justify-self: start;
+  padding: 0;
+}
+.journal-today .health-link {
+  color: var(--ink);
+  text-decoration: none;
+  min-height: 68px;
+}
+.journal-today .health-link > svg:first-child {
+  color: var(--seal);
+}
+.journal-today .health-link b {
+  font-weight: 515;
+}
+.journal-today .sleep-check .rest-badge strong {
+  color: var(--accent);
+  font-weight: 450;
+}
+.journal-today .sleep-check {
+  padding: 0;
+}
+.shell[data-home='true'] footer {
+  margin-top: 24px;
+}
+@media (max-width: 959px) {
+  .shell:has(.pet-home[data-moon='true']) .mast :is(button, a, .brand) {
+    color: var(--paper);
+  }
+  .shell:has(.pet-home[data-moon='true']) .mast :is(button, a, .brand):hover {
+    background: #ffffff10;
+  }
+  .shell[data-home='true'] .mast {
+    background: linear-gradient(#f7e4ca 0 env(safe-area-inset-top), transparent env(safe-area-inset-top));
+  }
+  .shell:has(.pet-home[data-moon='true']) .mast {
+    background: linear-gradient(#08192d 0 env(safe-area-inset-top), transparent env(safe-area-inset-top));
+  }
+  .shell[data-home='true'] main#content {
+    padding-top: env(safe-area-inset-top);
+  }
+  .woodblock {
+    margin-top: 0;
+  }
+}
+@media (max-width: 365px) {
+  body .shell[data-home='true'] {
+    --edge: 17px;
+  }
+  .pet-story .care h1 {
+    font-size: 40px;
+  }
+  .pet-story .care .life-meter svg {
+    width: 16px;
+  }
+  .pet-home .pet-story .care {
+    gap: 8px;
+  }
+  .care .read-book {
+    font-size: 12.5px;
+  }
+  .pet-buttons {
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .shell .pet-buttons .btn {
+    font-size: 13.5px;
+    gap: 5px;
+    min-height: 47px;
+  }
+  .pet-story > p {
+    font-size: 14px;
+  }
+  .shell .journal-today .daily-page[data-empty='true'] .diary-label h2 {
+    font-size: 20px;
+  }
+  .shell .journal-today .daily-page[data-empty='true'] .cup-actions .btn {
+    padding-inline: 12px;
+  }
+}
+/* Leave room for hands and controls when turning a phone on its side. */
+@media (min-width: 560px) and (max-width: 959px) and (max-height: 540px) {
+  body .shell[data-home='true'] {
+    --edge: 22px;
+    max-width: min(850px, 100svh + 335px);
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  }
+  .shell[data-home='true'] .mast {
+    position: relative;
+    padding-block: 0;
+    height: 56px;
+  }
+  .shell[data-home='true']:has(.pet-home[data-moon='true']) .mast :is(button, a, .brand) {
+    color: var(--ink);
+  }
+  .shell[data-home='true'] .pet-home {
+    display: grid;
+    grid-template-columns: min(43%, max(200px, 100svh - 122px - env(safe-area-inset-bottom))) minmax(0, 1fr);
+    align-items: center;
+  }
+  .woodblock {
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .pet-stage {
+    width: 83%;
+  }
+  .pet-home .pet-story {
+    width: 100%;
+  }
+  .pet-story .care h1 {
+    font-size: 40px;
+  }
+  .shell .pet-buttons .btn {
+    font-size: 14px;
+  }
+}
+@media (min-width: 960px) {
+  body .shell[data-home='true'] {
+    width: 92%;
+    max-width: 1220px;
+    --edge: 0px;
+  }
+  .shell[data-home='true'] .mast,
+  .shell .mast {
+    padding: 0 153px 0 0;
+    position: relative;
+    height: 86px;
+    border-bottom: 1px solid var(--line);
+  }
+  .shell .dock {
+    height: 86px;
+  }
+  .shell .mast .brand span {
+    font-size: 40px;
+  }
+  .shell .dock nav a {
+    font-size: 16px;
+    font-weight: 475;
+    height: 86px;
+  }
+  .shell .dock nav a[aria-current] {
+    box-shadow: inset 0 -2px var(--seal);
+  }
+  .shell .dock .add-round {
+    width: 130px;
+  }
+  .shell[data-home='true'] main#content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(36px, 5vw, 72px);
+    align-items: start;
+    margin: 38px 0 0;
+  }
+  .pet-home {
+    display: contents;
+  }
+  .woodblock {
+    grid-area: 1 / 1 / 3 / 2;
+    height: auto;
+    aspect-ratio: 1;
+    width: 100%;
+    margin: 0;
+    position: sticky;
+    top: 26px;
+  }
+  .pet-stage {
+    width: 83%;
+  }
+  .shell[data-home='true'] .pet-story .care h1 {
+    font-size: clamp(56px, 5vw, 70px);
+  }
+  .pet-home .pet-story {
+    padding: clamp(8px, 2.2vw, 35px) 0 35px;
+    width: 100%;
+    margin: 0;
+  }
+
+  .pet-story .care .life-meter svg {
+    width: 22px;
+    height: 22px;
+  }
+  .pet-story > p {
+    font-size: 18px;
+  }
+  .care .read-book {
+    font-size: 15.5px;
+  }
+  .shell .pet-buttons .btn {
+    font-size: 16px;
+    min-height: 54px;
+  }
+  .journal-today {
+    min-width: 0;
+    grid-column: 2;
+  }
+  .shell .journal-today .daily-page {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 23px;
+    gap: 12px;
+  }
+  .shell .journal-today .daily-page .daily-story {
+    order: 0;
+  }
+  .shell .journal-today .daily-page .day-progress {
+    order: 1;
+  }
+  .shell .journal-today .bed-estimate h2 {
+    font-size: 30px;
+  }
+  .shell .journal-today .daily-story .next-cup {
+    padding: 14px 0;
+    margin: 16px 0;
+  }
+  .shell .journal-today .sleep-check {
+    gap: 10px;
+  }
+  .journal-today .mini-forecast {
+    margin: 0;
+  }
+  .shell[data-home='true'] footer {
+    margin-block: 52px 24px;
+  }
+}
